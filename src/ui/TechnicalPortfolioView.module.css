@@ -287,6 +287,17 @@
   color: #71717a;
 }
 
+.contactLink {
+  color: #f4f4f5;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-color: #52525b;
+}
+
+.contactLink:hover {
+  text-decoration-color: #f4f4f5;
+}
+
 @media (max-width: 620px) {
   .row,
   .stackRow,

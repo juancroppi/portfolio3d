@@ -6,41 +6,59 @@ interface TechnicalPortfolioViewProps {
   webglSupported: boolean;
 }
 
-const HERO_NAME = 'Juan Croppi';
+const HERO_NAME = 'Juan Ignacio Croppi';
 const HERO_BIO =
-  'Desarrollador enfocado en arquitectura backend, APIs confiables, modelado de datos y sistemas mantenibles. Texto de ejemplo provisorio mientras se prepara el contenido definitivo.';
+  'Desarrollador Full-Stack (Backend Heavy) con experiencia en aplicaciones empresariales utilizando .NET, Node.js, React, Angular, PHP, MySQL y SQL Server. Enfocado en migraciones de sistemas, integraciones de APIs, bases de datos, agentes de IA e infraestructura.';
 
-const EXPERIENCE_EXAMPLES = [
+const EXPERIENCE = [
   {
-    period: '2024 — Actualidad',
-    role: 'Backend Software Engineer',
-    company: 'Empresa Ejemplo S.A.',
+    period: '02/2025 — 11/2026',
+    role: 'Desarrollador Fullstack SSR',
+    company: 'Innovus · Córdoba, Argentina',
     summary:
-      'Diseño y mantenimiento de servicios REST y procesos asíncronos de alto volumen. Optimización de consultas SQL, colas de mensajería y observabilidad en producción.',
-    stack: 'TypeScript · Node.js · PostgreSQL · Redis · Docker',
+      'Desarrollo y mantenimiento de plataformas empresariales: gestión de nóminas bajo normativa de Costa Rica (Kuanta Payroll 360), coaching con agentes de IA (Reinventate), migración de Visual Fox a .NET Core 8 y Angular (Aipem SecCloud y Servicio Técnico), comercio exterior (Silchron), laboratorio veterinario (AcVet), e-commerce con facturación electrónica (DDI / CSR Repuestos) y flujos de WhatsApp con API de Meta (Omini - Bipi).',
+    stack: '.NET Core 8 · Node.js · React · Angular · PHP · SQL Server · MySQL',
   },
   {
-    period: '2022 — 2024',
-    role: 'Desarrollador Backend',
-    company: 'Estudio Técnico Ejemplo',
+    period: '11/2022 — 02/2025',
+    role: 'Desarrollador Fullstack Jr – Analista de Programación',
+    company: 'Neps · Córdoba, Argentina',
     summary:
-      'Desarrollo de APIs internas, integraciones con pasarelas de pago y migración de monolito a servicios modulares con pruebas automatizadas.',
-    stack: 'Node.js · Express · MySQL · RabbitMQ · Linux',
+      'Diseño y desarrollo de sistemas de alto impacto: Turnero Web desde cero para +75.000 pacientes (SEP), sistema médico y administrativo conectado con Apross para 29 delegaciones (Monte Albán - SEP), gestión académica y facturación docente (IUCBC) y sistema de inventario y tareas municipales (Evolt).',
+    stack: '.NET Core 8 · .NET Framework · Blazor · Entity Framework · JavaScript · MySQL',
   },
 ];
 
-const PROJECT_EXAMPLES = [
+const PROJECTS = [
   {
-    name: 'API de procesamiento de eventos',
-    stack: 'Node.js · PostgreSQL · Redis · Workers',
+    name: 'Turnero WEB — SEP (+75.000 usuarios)',
+    stack: '.NET Core 8 · JavaScript · Bootstrap · MySQL',
     description:
-      'Servicio de ejemplo para ingesta y procesamiento idempotente de webhooks con reintentos exponenciales y métricas de latencia.',
+      'Sistema de turnos médicos online diseñado y programado desde cero siguiendo patrones de diseño para los afiliados del Sindicato de Empleados Públicos de Córdoba.',
   },
   {
-    name: 'Motor de autenticación y permisos (RBAC)',
-    stack: 'TypeScript · JWT · PostgreSQL · Vitest',
+    name: 'Aipem — SecCloud & Servicio Técnico',
+    stack: '.NET Core 8 · Angular · SQL Server',
     description:
-      'Módulo de ejemplo para gestión de sesiones, rotación de refresh tokens, roles granulares y auditoría de accesos.',
+      'Migración integral desde Visual Fox a .NET Core 8 y Angular para gestión de puestos de vigilancia, objetivos, asistencia, programación y módulo de solicitudes de servicio técnico.',
+  },
+  {
+    name: 'Reinventate (Plataforma de Agentes de IA)',
+    stack: 'Node.js · React · Agentes de IA',
+    description:
+      'Plataforma web de coaching impulsada por agentes de IA que permite crear, configurar y comercializar agentes propios o contratar agentes de terceros.',
+  },
+  {
+    name: 'Kuanta — Payroll 360',
+    stack: 'Node.js · React',
+    description:
+      'Plataforma empresarial para la gestión de nóminas, liquidaciones y pagos mensuales a empleados bajo la normativa laboral de Costa Rica.',
+  },
+  {
+    name: 'Monte Albán — SEP (29 delegaciones)',
+    stack: '.NET Framework · Entity Framework · JavaScript · MySQL',
+    description:
+      'Sistema administrativo, de turnos, gestión médica, liquidaciones y atención al paciente integrado con Apross para 29 delegaciones provinciales.',
   },
   {
     name: 'Portfolio World (este sitio)',
@@ -50,16 +68,44 @@ const PROJECT_EXAMPLES = [
   },
 ];
 
+const EDUCATION = [
+  {
+    period: '2022 — Actualidad',
+    degree: 'Ingeniería en Sistemas de la Información',
+    institution: 'Universidad Tecnológica Nacional (UTN) · Córdoba, Argentina',
+  },
+  {
+    period: '2015 — 2021',
+    degree: 'Tecnicatura en Informática Profesional y Personal',
+    institution: 'Instituto Privado El Obraje · Córdoba, Argentina',
+  },
+];
+
 const STACK_GROUPS = [
-  { label: 'Lenguajes', items: 'TypeScript, JavaScript, SQL, Python (ejemplo)' },
-  { label: 'Backend', items: 'Node.js, Express, NestJS, APIs REST, WebSockets' },
-  { label: 'Datos', items: 'PostgreSQL, MySQL, Redis, modelado relacional, índices' },
-  { label: 'Infra & Calidad', items: 'Docker, Linux, Git, CI/CD, pruebas unitarias y de integración' },
+  {
+    label: 'Backend',
+    items: '.NET Core 8, .NET Framework, Node.js, PHP, Laravel, Entity Framework, APIs REST',
+  },
+  {
+    label: 'Frontend',
+    items: 'React, Angular, Blazor, JavaScript, TypeScript, Bootstrap, Blade',
+  },
+  {
+    label: 'Bases de datos',
+    items: 'SQL Server, MySQL, modelado relacional, migraciones de sistemas legacy',
+  },
+  {
+    label: 'Equipos & Otros',
+    items: 'Git, GitHub, BitBucket, Jira, Trello, Slack, Agentes de IA, Infraestructura',
+  },
+  {
+    label: 'Idiomas',
+    items: 'Español (Nativo) · Inglés (Intermedio)',
+  },
 ];
 
 /**
- * Vista clásica y sobria del portfolio de Juan Croppi (perfil Backend Developer).
- * Todos los textos actuales son de ejemplo y se reemplazarán por datos reales en la Etapa 004.
+ * Vista clásica y sobria del portfolio de Juan Ignacio Croppi (perfil Full-Stack Backend Heavy).
  */
 export function TechnicalPortfolioView({ webglSupported }: TechnicalPortfolioViewProps) {
   const setView = useAppViewStore((s) => s.setView);
@@ -84,7 +130,7 @@ export function TechnicalPortfolioView({ webglSupported }: TechnicalPortfolioVie
       if (cancelled) return;
       setBioLen(idx);
       if (idx < HERO_BIO.length) {
-        timerId = window.setTimeout(() => typeBio(idx + 1), 16);
+        timerId = window.setTimeout(() => typeBio(idx + 1), 14);
       }
     };
 
@@ -92,13 +138,13 @@ export function TechnicalPortfolioView({ webglSupported }: TechnicalPortfolioVie
       if (cancelled) return;
       setNameLen(idx);
       if (idx < HERO_NAME.length) {
-        timerId = window.setTimeout(() => typeName(idx + 1), 55);
+        timerId = window.setTimeout(() => typeName(idx + 1), 48);
       } else {
-        timerId = window.setTimeout(() => typeBio(1), 160);
+        timerId = window.setTimeout(() => typeBio(1), 140);
       }
     };
 
-    timerId = window.setTimeout(() => typeName(1), 120);
+    timerId = window.setTimeout(() => typeName(1), 100);
 
     return () => {
       cancelled = true;
@@ -118,6 +164,7 @@ export function TechnicalPortfolioView({ webglSupported }: TechnicalPortfolioVie
           <nav className={styles.nav} aria-label="Navegación">
             <a href="#experiencia">Experiencia</a>
             <a href="#proyectos">Proyectos</a>
+            <a href="#educacion">Educación</a>
             <a href="#stack">Stack</a>
             <a href="#contacto">Contacto</a>
             <button type="button" className={styles.navBtn} onClick={() => setView('welcome')}>
@@ -138,7 +185,7 @@ export function TechnicalPortfolioView({ webglSupported }: TechnicalPortfolioVie
 
       <main className={styles.container}>
         <section className={styles.hero}>
-          <p className={styles.role}>&gt; Backend Software Engineer</p>
+          <p className={styles.role}>&gt; Full-Stack Software Engineer (Backend Heavy)</p>
           <h1 className={styles.name} aria-label={HERO_NAME}>
             {typedName}
             {typingName && <span className={styles.cursor} aria-hidden="true" />}
@@ -147,13 +194,15 @@ export function TechnicalPortfolioView({ webglSupported }: TechnicalPortfolioVie
             {typedBio}
             {!typingName && <span className={styles.cursor} aria-hidden="true" />}
           </p>
-          <p className={styles.meta}>Argentina · Contenido de ejemplo</p>
+          <p className={styles.meta}>
+            Alta Gracia, Córdoba, Argentina · Ingeniería en Sistemas (UTN)
+          </p>
         </section>
 
         <section id="experiencia" className={styles.section}>
           <h2 className={styles.sectionTitle}>Experiencia</h2>
           <div className={styles.list}>
-            {EXPERIENCE_EXAMPLES.map((item) => (
+            {EXPERIENCE.map((item) => (
               <article key={item.role + item.period} className={styles.row}>
                 <span className={styles.period}>{item.period}</span>
                 <div className={styles.rowBody}>
@@ -171,13 +220,28 @@ export function TechnicalPortfolioView({ webglSupported }: TechnicalPortfolioVie
         <section id="proyectos" className={styles.section}>
           <h2 className={styles.sectionTitle}>Proyectos seleccionados</h2>
           <div className={styles.list}>
-            {PROJECT_EXAMPLES.map((proj) => (
+            {PROJECTS.map((proj) => (
               <article key={proj.name} className={styles.projectItem}>
                 <div className={styles.projectHead}>
                   <h3 className={styles.itemTitle}>{proj.name}</h3>
                   <span className={styles.mono}>{proj.stack}</span>
                 </div>
                 <p className={styles.paragraph}>{proj.description}</p>
+              </article>
+            ))}
+          </div>
+        </section>
+
+        <section id="educacion" className={styles.section}>
+          <h2 className={styles.sectionTitle}>Educación</h2>
+          <div className={styles.list}>
+            {EDUCATION.map((edu) => (
+              <article key={edu.degree} className={styles.row}>
+                <span className={styles.period}>{edu.period}</span>
+                <div className={styles.rowBody}>
+                  <h3 className={styles.itemTitle}>{edu.degree}</h3>
+                  <p className={styles.paragraph}>{edu.institution}</p>
+                </div>
               </article>
             ))}
           </div>
@@ -198,20 +262,34 @@ export function TechnicalPortfolioView({ webglSupported }: TechnicalPortfolioVie
         <section id="contacto" className={styles.section}>
           <h2 className={styles.sectionTitle}>Contacto</h2>
           <p className={styles.paragraph}>
-            Para consultas técnicas o propuestas laborales (enlaces de ejemplo):
+            Disponible para consultas técnicas, proyectos y oportunidades laborales. Referencias
+            laborales disponibles a solicitud.
           </p>
           <ul className={styles.contactList}>
             <li>
               <span className={styles.contactLabel}>Email</span>
-              <span className={styles.mono}>juan.croppi@ejemplo.dev</span>
+              <a className={styles.contactLink} href="mailto:juancroppi@hotmail.com">
+                juancroppi@hotmail.com
+              </a>
             </li>
             <li>
-              <span className={styles.contactLabel}>GitHub</span>
-              <span className={styles.mono}>github.com/juancroppi-ejemplo</span>
+              <span className={styles.contactLabel}>Teléfono</span>
+              <span className={styles.mono}>+54 9 (3547) 57-1068</span>
             </li>
             <li>
               <span className={styles.contactLabel}>LinkedIn</span>
-              <span className={styles.mono}>linkedin.com/in/juancroppi-ejemplo</span>
+              <a
+                className={styles.contactLink}
+                href="https://www.linkedin.com/in/juan-croppi"
+                target="_blank"
+                rel="noreferrer"
+              >
+                linkedin.com/in/juan-croppi
+              </a>
+            </li>
+            <li>
+              <span className={styles.contactLabel}>Ubicación</span>
+              <span className={styles.mono}>Alta Gracia, Córdoba, Argentina</span>
             </li>
           </ul>
         </section>

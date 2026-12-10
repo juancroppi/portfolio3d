@@ -1,9 +1,6 @@
 /**
- * Contenidos desacoplados para las ventanas de interacción.
- *
- * En la Etapa 003 estos paneles son de prueba con estructura real.
- * En la Etapa 004 se podrá reemplazar o ampliar este catálogo sin tocar el núcleo
- * de proximidad, acciones ni componentes de interfaz.
+ * Contenidos desacoplados para las ventanas de interacción del mundo 3D.
+ * Datos reales basados en el CV de Juan Ignacio Croppi.
  */
 
 export interface InteractionContentSection {
@@ -26,136 +23,160 @@ export const INTERACTION_CONTENTS: Readonly<Record<string, InteractionContentDef
   'content-welcome': {
     id: 'content-welcome',
     title: 'Cartel de bienvenida',
-    subtitle: 'Punto de inicio · Portfolio World',
+    subtitle: 'Juan Ignacio Croppi · Full-Stack (Backend Heavy)',
     categoryLabel: 'Introducción',
     sectorLabel: 'Pradera central',
     summary:
-      'Bienvenido a Portfolio World. Este espacio reúne información profesional distribuida a lo largo de cinco sectores naturales.',
+      'Bienvenido a Portfolio World. Soy Juan Ignacio Croppi, desarrollador Full-Stack orientado a backend de Alta Gracia, Córdoba, Argentina.',
     sections: [
       {
-        heading: 'Cómo explorar',
-        body: 'Recorré los senderos de la Pradera, el Bosque, el Lago, las Montañas y el Mirador. Al acercarte a un objeto interactivo aparecerá un aviso en pantalla para abrir su panel.',
+        heading: 'Perfil profesional',
+        body: 'Experiencia en creación y mantenimiento de aplicaciones empresariales con .NET, Node.js, React, Angular, PHP, MySQL y SQL Server, abarcando migraciones, integraciones de APIs, agentes de IA e infraestructura.',
       },
       {
-        heading: 'Próxima etapa',
-        body: 'En la Etapa 004 aquí se incorporará la presentación profesional definitiva y un menú de navegación rápida para saltar directamente a cada sección.',
+        heading: 'Cómo recorrer este mundo',
+        body: 'Explorá los cinco sectores (Pradera, Bosque, Lago, Montañas y Mirador) para descubrir proyectos, stack técnico, experiencia laboral, arquitectura y medios de contacto.',
       },
     ],
-    stageNote: 'Panel de prueba (Etapa 003). El contenido definitivo se incorporará en la Etapa 004.',
+    stageNote: 'Tip: podés alternar entre el mundo 3D y la vista técnica clásica desde Ajustes.',
   },
 
   'content-projects': {
     id: 'content-projects',
     title: 'Computadora portátil',
-    subtitle: 'Espacio de trabajo · Proyectos destacados',
+    subtitle: 'Proyectos destacados en producción',
     categoryLabel: 'Proyectos',
     sectorLabel: 'Pradera central',
     summary:
-      'Estación de trabajo destinada a presentar los proyectos principales de desarrollo de software, demos y repositorios.',
+      'Selección de sistemas empresariales y plataformas web desarrolladas en Innovus y Neps.',
     sections: [
       {
-        heading: 'Proyectos interactivos y web',
-        body: 'Aquí se listarán los casos de estudio con arquitectura, tecnologías utilizadas, capturas y enlaces a código y demos en vivo.',
+        heading: 'Turnero WEB — SEP (+75.000 usuarios)',
+        body: 'Sistema de turnos médicos online diseñado desde cero con patrones de diseño (.NET Core 8, JavaScript, Bootstrap, MySQL) para afiliados del SEP Córdoba.',
       },
       {
-        heading: 'Experimentación técnica',
-        body: 'Espacio reservado para prototipos, herramientas y proyectos personales destacados.',
+        heading: 'Aipem — SecCloud & Servicio Técnico',
+        body: 'Migración completa desde Visual Fox a .NET Core 8, Angular y SQL Server para gestión de seguridad, vigilancia, asistencia y solicitudes de servicio técnico.',
+      },
+      {
+        heading: 'Reinventate & Kuanta Payroll 360',
+        body: 'Plataforma de coaching con agentes de IA configurables (Reinventate) y sistema de gestión de nóminas y liquidaciones bajo normativa de Costa Rica (Kuanta), ambos en React y Node.js.',
       },
     ],
-    stageNote: 'Panel de prueba (Etapa 003). El contenido definitivo se incorporará en la Etapa 004.',
+    stageNote: 'También trabajé en Silchron (comercio exterior), AcVet, DDI/CSR Repuestos (e-commerce + facturación electrónica) y Omini - Bipi (Meta WhatsApp API).',
   },
 
   'content-skills': {
     id: 'content-skills',
     title: 'Mochila de exploración',
-    subtitle: 'Campamento del bosque · Stack y herramientas',
+    subtitle: 'Stack tecnológico y herramientas',
     categoryLabel: 'Habilidades',
     sectorLabel: 'Bosque (Claro Norte)',
     summary:
-      'Equipamiento del explorador reservado para mostrar lenguajes, frameworks, herramientas de ingeniería y metodologías de trabajo.',
+      'Tecnologías, bases de datos y herramientas utilizadas día a día en entornos productivos.',
     sections: [
       {
-        heading: 'Tecnologías principales',
-        body: 'Espacio preparado para organizar habilidades por áreas: frontend, backend, arquitectura, gráficos 3D y testing.',
+        heading: 'Backend & Bases de datos',
+        body: '.NET Core 8, .NET Framework, Entity Framework, Node.js, PHP, Laravel, SQL Server y MySQL.',
       },
       {
-        heading: 'Forma de trabajo',
-        body: 'Espacio reservado para buenas prácticas, calidad de código y flujos colaborativos.',
+        heading: 'Frontend',
+        body: 'React, Angular, Blazor, JavaScript, TypeScript, Bootstrap y Blade.',
+      },
+      {
+        heading: 'Equipos & Idiomas',
+        body: 'Git, GitHub, BitBucket, Jira, Trello y Slack. Idiomas: Español (nativo) e Inglés (intermedio).',
       },
     ],
-    stageNote: 'Panel de prueba (Etapa 003). El contenido definitivo se incorporará en la Etapa 004.',
+    stageNote: 'Enfoque Backend Heavy con capacidad integral Full-Stack e infraestructura.',
   },
 
   'content-about': {
     id: 'content-about',
     title: 'Libro de trayectoria',
-    subtitle: 'Rincón tranquilo del bosque · Sobre mí y experiencia',
+    subtitle: 'Experiencia laboral y formación académica',
     categoryLabel: 'Trayectoria',
     sectorLabel: 'Bosque (Claro Sur)',
     summary:
-      'Cuaderno de viaje destinado a contar la historia profesional, formación académica y experiencia laboral.',
+      'Más de 3 años desarrollando software empresarial en equipos de ingeniería, combinando trabajo profesional y formación universitaria.',
     sections: [
       {
-        heading: 'Experiencia profesional',
-        body: 'Línea de tiempo con roles, responsabilidades e impacto en equipos de ingeniería.',
+        heading: 'Innovus · Fullstack SSR (02/2025 – 11/2026)',
+        body: 'Desarrollo de plataformas SaaS, migraciones de sistemas legacy a .NET Core 8, integración de APIs (Meta WhatsApp, facturación electrónica) y desarrollo de agentes de IA.',
       },
       {
-        heading: 'Formación y aprendizaje continuo',
-        body: 'Estudios, certificaciones y áreas de interés técnico.',
+        heading: 'Neps · Fullstack Jr / Analista (11/2022 – 02/2025)',
+        body: 'Desarrollo de sistemas de gran escala para el SEP (29 delegaciones, conexión con Apross y Turnero Web para +75.000 usuarios), IUCBC y gestión municipal (Evolt).',
+      },
+      {
+        heading: 'Educación',
+        body: 'Ingeniería en Sistemas de la Información — UTN Córdoba (2022 – Actualidad). Tecnicatura en Informática Profesional y Personal — Instituto Privado El Obraje (2015 – 2021).',
       },
     ],
-    stageNote: 'Panel de prueba (Etapa 003). El contenido definitivo se incorporará en la Etapa 004.',
+    stageNote: 'Referencias laborales de CEOs de Innovus y Neps disponibles a solicitud.',
   },
 
   'content-contact': {
     id: 'content-contact',
     title: 'Teléfono de contacto',
-    subtitle: 'Muelle del lago · Canales de comunicación',
+    subtitle: 'Canales directos de comunicación',
     categoryLabel: 'Contacto',
     sectorLabel: 'Lago (Muelle)',
     summary:
-      'Punto tranquilo sobre el lago reservado para los medios de contacto directo, redes profesionales y descarga de CV.',
+      '¿Querés charlar sobre un proyecto, una posición backend/full-stack o colaborar? Estos son mis canales directos:',
     sections: [
       {
-        heading: 'Canales directos',
-        body: 'Aquí se incorporarán correo electrónico, GitHub, LinkedIn y opciones rápidas para iniciar una conversación.',
+        heading: 'Email & Teléfono',
+        body: 'juancroppi@hotmail.com · +54 9 (3547) 57-1068',
+      },
+      {
+        heading: 'LinkedIn & Ubicación',
+        body: 'www.linkedin.com/in/juan-croppi · Alta Gracia, Córdoba, Argentina.',
       },
     ],
-    stageNote: 'Panel de prueba (Etapa 003). El contenido definitivo se incorporará en la Etapa 004.',
+    stageNote: 'En la vista técnica podés hacer clic directo en los enlaces de correo y LinkedIn.',
   },
 
   'content-architecture': {
     id: 'content-architecture',
     title: 'Pizarra de arquitectura',
-    subtitle: 'Punto panorámico · Diseño de sistemas y logros',
+    subtitle: 'Diseño de sistemas, migraciones e integraciones',
     categoryLabel: 'Arquitectura',
     sectorLabel: 'Montañas',
     summary:
-      'Pizarra al aire libre reservada para explicar decisiones técnicas, diseño de sistemas y logros relevantes.',
+      'Experiencia resolviendo problemas reales de arquitectura, migración de plataformas legacy y escalabilidad.',
     sections: [
       {
-        heading: 'Cómo está construido este portfolio',
-        body: 'Espacio preparado para detallar la arquitectura modular 3D, optimizaciones de rendimiento y decisiones de ingeniería.',
+        heading: 'Migraciones y diseño desde cero',
+        body: 'Migración completa de sistemas en Visual Fox hacia .NET Core 8 + Angular + SQL Server (Aipem SecCloud) y diseño desde cero con patrones para +75.000 usuarios (Turnero Web SEP).',
+      },
+      {
+        heading: 'Integraciones e IA',
+        body: 'Integraciones con Apross, API de Meta WhatsApp, facturación electrónica, despliegue de infraestructura y desarrollo de plataformas con agentes de IA.',
       },
     ],
-    stageNote: 'Panel de prueba (Etapa 003). El contenido definitivo se incorporará en la Etapa 004.',
+    stageNote: 'Este portfolio 3D está construido con React, TypeScript, Three.js (R3F) y Zustand.',
   },
 
   'content-gallery': {
     id: 'content-gallery',
     title: 'Cámara panorámica',
-    subtitle: 'Mirador elevado · Vista general y galería',
-    categoryLabel: 'Galería',
+    subtitle: 'Mirador elevado · Resumen ejecutivo',
+    categoryLabel: 'Resumen',
     sectorLabel: 'Mirador',
     summary:
-      'Ubicada en el punto más alto del recorrido, esta cámara estará dedicada a capturas, intereses creativos y una vista resumida del portfolio.',
+      'Desde el punto más alto del mapa, un vistazo rápido al perfil profesional de Juan Ignacio Croppi.',
     sections: [
       {
-        heading: 'Perspectiva general',
-        body: 'Espacio reservado para destacar intereses, visuales de proyectos y resumen ejecutivo.',
+        heading: 'Resumen en una línea',
+        body: 'Full-Stack Developer (Backend Heavy) · .NET Core 8, Node.js, React, Angular, SQL Server & MySQL · Estudiante de Ingeniería en Sistemas (UTN).',
+      },
+      {
+        heading: 'Sobre Portfolio World',
+        body: 'Diseñado como un recorrido interactivo Low Poly optimizado para escritorio y móvil, acompañado de una vista técnica directa estilo terminal.',
       },
     ],
-    stageNote: 'Panel de prueba (Etapa 003). El contenido definitivo se incorporará en la Etapa 004.',
+    stageNote: '¡Gracias por recorrer todo el mapa hasta el Mirador!',
   },
 };
 
