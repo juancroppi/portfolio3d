@@ -23,6 +23,18 @@ export function WelcomeScreen({ webglSupported }: WelcomeScreenProps) {
   const multiplier = mouseSensitivity / SENSITIVITY_LIMITS.default;
   const isDefault = Math.abs(mouseSensitivity - SENSITIVITY_LIMITS.default) < 1e-6;
 
+  const handlePlay = () => {
+    const isCoarse =
+      typeof window !== 'undefined' &&
+      (window.matchMedia?.('(pointer: coarse)').matches || navigator.maxTouchPoints > 0);
+    if (isCoarse && !document.fullscreenElement && document.documentElement.requestFullscreen) {
+      document.documentElement.requestFullscreen().catch(() => {
+        // Algunos navegadores (p. ej. Safari iOS) no soportan Fullscreen API en documentos HTML.
+      });
+    }
+    setView('playing');
+  };
+
   return (
     <div className={styles.screen} role="dialog" aria-modal="true" aria-labelledby="welcome-title">
       <div className={styles.inner}>
@@ -39,7 +51,7 @@ export function WelcomeScreen({ webglSupported }: WelcomeScreenProps) {
             type="button"
             className={styles.playBtn}
             disabled={!webglSupported}
-            onClick={() => setView('playing')}
+            onClick={handlePlay}
           >
             <span className={styles.playIcon} aria-hidden="true">
               ▶
