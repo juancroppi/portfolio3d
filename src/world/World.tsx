@@ -1,5 +1,6 @@
 import { Suspense } from 'react';
 import { Bridges } from './Bridges';
+import { Cats } from './Cats';
 import { Decoration } from './Decoration';
 import { Mirador } from './Mirador';
 import { Mountains } from './Mountains';
@@ -30,6 +31,7 @@ export function World() {
       <Bridges />
       <Mirador />
       <SkyLife />
+      <Cats />
       <Suspense fallback={null}>
         <Trees />
         <Vegetation />

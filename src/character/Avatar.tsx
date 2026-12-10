@@ -1,11 +1,20 @@
 import { useEffect, useRef } from 'react';
 import { useFrame } from '@react-three/fiber';
 import { useAnimations, useGLTF } from '@react-three/drei';
-import { Color, Mesh, MeshStandardMaterial, type AnimationAction, type Group } from 'three';
+import {
+  Color,
+  Mesh,
+  MeshStandardMaterial,
+  type AnimationAction,
+  type Group,
+  type Texture,
+} from 'three';
 import { CHARACTER_CONFIG, MOVEMENT_CONFIG } from '../config/gameConfig';
+import { useCharacterStore } from '../state/characterStore';
 import { useDiagnosticsStore } from '../state/diagnosticsStore';
 import type { ClipName } from './animationSelector';
 import { applyRuntimeTransform, type PlayerRuntime } from './avatarRuntime';
+import { getRecoloredOutfitTexture } from './outfitRecolor';
 
 const LOCOMOTION: readonly ClipName[] = ['walk', 'run'];
 
@@ -63,6 +72,9 @@ export function Avatar({ runtime }: AvatarProps) {
 
   const setCharacterStatus = useDiagnosticsStore((state) => state.setCharacterStatus);
   const addError = useDiagnosticsStore((state) => state.addError);
+  const capeColor = useCharacterStore((s) => s.capeColor);
+  const outfitTint = useCharacterStore((s) => s.outfitTint);
+  const showCape = useCharacterStore((s) => s.showCape);
 
   useEffect(() => {
     const hidden = new Set(CHARACTER_CONFIG.hiddenMeshes);
@@ -71,14 +83,26 @@ export function Avatar({ runtime }: AvatarProps) {
         obj.visible = false;
       } else if (obj instanceof Mesh) {
         if (obj.name === 'Rogue_Cape') {
+          SKY_BLUE_CAPE_MATERIAL.color.set(capeColor);
           obj.material = SKY_BLUE_CAPE_MATERIAL;
+          obj.visible = showCape;
+        } else if (obj.material instanceof MeshStandardMaterial) {
+          if (!obj.material.userData.__origMap && obj.material.map) {
+            obj.material.userData.__origMap = obj.material.map;
+          }
+          const origMap = obj.material.userData.__origMap as Texture | undefined;
+          if (origMap) {
+            obj.material.map =
+              outfitTint === 'original' ? origMap : getRecoloredOutfitTexture(origMap, outfitTint);
+            obj.material.needsUpdate = true;
+          }
         }
         obj.castShadow = true;
         obj.receiveShadow = true;
       }
     });
     setCharacterStatus('ready');
-  }, [gltf.scene, setCharacterStatus]);
+  }, [gltf.scene, setCharacterStatus, capeColor, outfitTint, showCape]);
 
   useFrame(() => {
     const group = groupRef.current;
