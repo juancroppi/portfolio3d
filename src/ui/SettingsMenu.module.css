@@ -1,0 +1,98 @@
+.wrapper {
+  position: fixed;
+  top: 12px;
+  right: 12px;
+  z-index: 25;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 6px;
+  font-family: system-ui, -apple-system, sans-serif;
+  color: #f2f5f7;
+}
+
+.toggle {
+  appearance: none;
+  width: 36px;
+  height: 36px;
+  border: 1px solid #3f3f46;
+  background: rgba(12, 12, 14, 0.85);
+  color: #f4f4f5;
+  padding: 0;
+  border-radius: 8px;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  backdrop-filter: blur(6px);
+}
+
+.toggle:hover {
+  background: #18181b;
+  border-color: #71717a;
+}
+
+.panel {
+  width: 240px;
+  padding: 12px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(18, 22, 26, 0.84);
+  backdrop-filter: blur(8px);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.labelRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 13px;
+}
+
+.value {
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+  color: #8be0a4;
+}
+
+.slider {
+  width: 100%;
+  accent-color: #6bc98a;
+  cursor: pointer;
+}
+
+.scaleHints {
+  display: flex;
+  justify-content: space-between;
+  font-size: 11px;
+  color: rgba(242, 245, 247, 0.65);
+}
+
+.reset {
+  align-self: flex-end;
+  appearance: none;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: rgba(255, 255, 255, 0.08);
+  color: #f2f5f7;
+  padding: 4px 10px;
+  border-radius: 6px;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.reset:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.16);
+}
+
+.reset:disabled {
+  opacity: 0.4;
+  cursor: default;
+}

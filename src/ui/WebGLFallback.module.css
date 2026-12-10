@@ -1,0 +1,36 @@
+.fallback {
+  position: fixed;
+  inset: 0;
+  overflow-y: auto;
+  padding: 48px 24px;
+  box-sizing: border-box;
+  color: #e8f5e9;
+  background: linear-gradient(180deg, #1b3a2a 0%, #0d1a14 100%);
+  font-family: system-ui, sans-serif;
+}
+
+.title {
+  margin: 0 0 16px;
+  font-size: 28px;
+}
+
+.text {
+  max-width: 560px;
+  line-height: 1.5;
+}
+
+.list {
+  margin: 16px 0 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 10px;
+  max-width: 420px;
+}
+
+.item {
+  display: block;
+  padding: 12px 14px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.08);
+}

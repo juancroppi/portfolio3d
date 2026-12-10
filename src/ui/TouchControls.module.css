@@ -1,0 +1,68 @@
+/* Capa que ocupa toda la pantalla pero deja pasar eventos al canvas, salvo en los controles. */
+.layer {
+  position: fixed;
+  inset: 0;
+  z-index: 15;
+  pointer-events: none;
+  padding:
+    env(safe-area-inset-top)
+    env(safe-area-inset-right)
+    env(safe-area-inset-bottom)
+    env(safe-area-inset-left);
+}
+
+.leftCluster,
+.rightCluster {
+  position: absolute;
+  bottom: 24px;
+  pointer-events: auto;
+}
+
+.leftCluster {
+  left: 24px;
+}
+
+.rightCluster {
+  right: 24px;
+}
+
+/* Base del joystick. Tamaño en línea desde JOYSTICK_CONFIG. */
+.joystick {
+  position: relative;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 255, 255, 0.35);
+  background: rgba(0, 0, 0, 0.25);
+  touch-action: none;
+  user-select: none;
+}
+
+.knob {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.55);
+  border: 2px solid rgba(255, 255, 255, 0.8);
+  pointer-events: none;
+}
+
+.runButton {
+  width: 84px;
+  height: 84px;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 255, 255, 0.5);
+  background: rgba(0, 0, 0, 0.35);
+  color: #fff;
+  font: 600 14px system-ui, sans-serif;
+  touch-action: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+  cursor: pointer;
+}
+
+.runButtonHeld {
+  background: rgba(255, 171, 64, 0.7);
+  border-color: #fff;
+}
