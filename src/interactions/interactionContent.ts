@@ -1,19 +1,12 @@
-import {
-  WORLD_3D_PANELS,
-  type WorldPanelContent,
-  type WorldPanelSection,
-} from '../data/profileData';
+import { getPortfolioContent, type WorldPanelContent } from '../data/profileData';
+import type { Language } from '../i18n/languageStore';
 
 /**
  * Contenidos desacoplados para las ventanas de interacción del mundo 3D.
- * Todos los textos se editan desde `src/data/profileData.ts`.
+ * Los textos viven en `src/data/profileData.es.ts` y `profileData.en.ts`.
  */
-export type InteractionContentSection = WorldPanelSection;
 export type InteractionContentDef = WorldPanelContent;
 
-export const INTERACTION_CONTENTS: Readonly<Record<string, InteractionContentDef>> =
-  WORLD_3D_PANELS;
-
-export function getInteractionContent(contentId: string): InteractionContentDef | null {
-  return INTERACTION_CONTENTS[contentId] ?? null;
+export function getInteractionContent(contentId: string, language: Language): InteractionContentDef | null {
+  return getPortfolioContent(language).panels[contentId] ?? null;
 }

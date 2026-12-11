@@ -97,6 +97,7 @@ async function touchDispatch(cdp, type, points) {
   await cdp.send('Input.dispatchTouchEvent', { type, touchPoints: points });
 }
 
+/** La pantalla de inicio no muestra el panel de diagnóstico ni los controles: hay que entrar al mundo. */
 async function enterWorld(page) {
   const playBtn = page.getByRole('button', { name: 'Jugar' });
   await playBtn.waitFor({ state: 'visible', timeout: 10000 });
@@ -112,7 +113,7 @@ try {
   // ---------- 1. PC: arranque, render, errores de consola ----------
   console.log('\n== PC (1280x720) ==');
   {
-    const ctx = await browser.newContext({ viewport: { width: 1280, height: 720 } });
+    const ctx = await browser.newContext({ viewport: { width: 1280, height: 720 }, locale: 'es-AR' });
     const page = await ctx.newPage();
     const pageErrors = [];
     page.on('pageerror', (e) => pageErrors.push(String(e)));
@@ -124,6 +125,8 @@ try {
 
     await page.waitForSelector('canvas', { timeout: 20000 });
     check('La escena WebGL (canvas) aparece', true);
+    await enterWorld(page);
+    await page.getByRole('button', { name: /Diagnóstico/ }).click(); // el panel arranca cerrado en PC
 
     await waitFor(async () => (await readPanel(page))['Modelo'] === 'ready', 30000, 'modelo cargado');
     let panel = await readPanel(page);
@@ -202,12 +205,14 @@ try {
   // ---------- 2. Modelo no disponible: fallback de emergencia ----------
   console.log('\n== Modelo GLB inexistente (404) ==');
   {
-    const ctx = await browser.newContext({ viewport: { width: 1000, height: 640 } });
+    const ctx = await browser.newContext({ viewport: { width: 1000, height: 640 }, locale: 'es-AR' });
     const page = await ctx.newPage();
     await routeDist(page, {
       '/models/character.glb': { status: 404, contentType: 'text/plain', body: 'not found' },
     });
     await page.goto(ORIGIN);
+    await enterWorld(page);
+    await page.getByRole('button', { name: /Diagnóstico/ }).click();
     await waitFor(async () => (await readPanel(page))['Modelo'] === 'fallback', 30000, 'fallback de modelo');
     const text = await page.textContent('aside');
     check('Si el GLB falla, el estado pasa a "fallback"', true);
@@ -224,7 +229,7 @@ try {
       ...launchOptions,
       args: [...launchOptions.args, '--disable-webgl', '--disable-webgl2', '--disable-3d-apis'],
     });
-    const ctx = await noGl.newContext({ viewport: { width: 1000, height: 700 } });
+    const ctx = await noGl.newContext({ viewport: { width: 1000, height: 700 }, locale: 'es-AR' });
     const page = await ctx.newPage();
     await routeDist(page);
     await page.goto(ORIGIN);
@@ -245,12 +250,14 @@ try {
       deviceScaleFactor: 2,
       hasTouch: true,
       isMobile: true,
+      locale: 'es-AR',
     });
     const page = await ctx.newPage();
     const pageErrors = [];
     page.on('pageerror', (e) => pageErrors.push(String(e)));
     await routeDist(page);
     await page.goto(ORIGIN);
+    await enterWorld(page);
     const joystick = page.getByRole('application', { name: 'Joystick de desplazamiento' });
     const runBtn = page.getByRole('button', { name: 'Correr' });
     await page.waitForSelector('[aria-label="Joystick de desplazamiento"]', { timeout: 20000 });
@@ -268,7 +275,7 @@ try {
     const panelBox = await page.locator('aside').boundingBox();
     check('El panel abierto no tapa el joystick', panelBox.y + panelBox.height < (await joystick.boundingBox()).y, `panel termina en y=${Math.round(panelBox.y + panelBox.height)}px`);
     check('Panel: "Táctil (heurística)" = sí', panel['Táctil (heurística)'] === 'sí', panel['Táctil (heurística)']);
-    check('Panel: orientación inicial portrait', panel['Orientación'] === 'portrait', panel['Orientación']);
+    check('Panel: orientación inicial vertical', panel['Orientación'] === 'vertical', panel['Orientación']);
 
     // El overlay de carga cubre los controles unos instantes tras "ready": esperar a que se retire.
     await waitForTouchable(page, '[aria-label="Joystick de desplazamiento"]', 'overlay de carga retirado');
@@ -310,7 +317,7 @@ try {
     await page.setViewportSize({ width: 844, height: 390 });
     await page.waitForTimeout(1200);
     panel = await readPanel(page);
-    check('Al rotar a horizontal se actualiza la orientación', panel['Orientación'] === 'landscape', panel['Orientación']);
+    check('Al rotar a horizontal se actualiza la orientación', panel['Orientación'] === 'horizontal', panel['Orientación']);
     check('La vista CSS se adapta a la nueva resolución', panel['Vista CSS'] === '844x390', panel['Vista CSS']);
     check('El joystick sigue visible tras rotar', (await joystick.count()) === 1);
     await page.screenshot({ path: path.join(SHOTS, '07-movil-horizontal.png') });
@@ -319,7 +326,7 @@ try {
     await page.setViewportSize({ width: 390, height: 844 });
     await page.waitForTimeout(1000);
     panel = await readPanel(page);
-    check('Al volver a vertical se restaura la orientación', panel['Orientación'] === 'portrait' && panel['Vista CSS'] === '390x844', `${panel['Orientación']} ${panel['Vista CSS']}`);
+    check('Al volver a vertical se restaura la orientación', panel['Orientación'] === 'vertical' && panel['Vista CSS'] === '390x844', `${panel['Orientación']} ${panel['Vista CSS']}`);
 
     check('Sin errores de página en móvil', pageErrors.length === 0, pageErrors.slice(0, 2).join(' | '));
     await ctx.close();

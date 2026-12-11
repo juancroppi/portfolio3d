@@ -3,7 +3,10 @@ export interface WebGLCapability {
   version: 1 | 2 | null;
   /** Renderer sin enmascarar, si el navegador lo permite. */
   renderer: string | null;
-  /** Motivo legible cuando no hay WebGL. */
+  /**
+   * Motivo cuando no hay WebGL: `'no-context'` (se traduce en la interfaz)
+   * o el mensaje de error original del navegador.
+   */
   reason?: string;
 }
 
@@ -22,7 +25,7 @@ export function detectWebGL(): WebGLCapability {
         supported: false,
         version: null,
         renderer: null,
-        reason: 'El navegador no devolvió un contexto WebGL.',
+        reason: 'no-context',
       };
     }
 

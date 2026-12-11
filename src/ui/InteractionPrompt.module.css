@@ -7,9 +7,16 @@
   animation: promptIn 0.16s ease-out;
 }
 
-/* En móviles se eleva por encima del joystick y del botón correr sin superponerse */
+/* En móviles en vertical se eleva por encima del joystick y del botón correr */
 .touchPosition {
   bottom: 180px;
+}
+
+/* En móvil en horizontal hay espacio libre al centro abajo (joystick izq., correr der.) */
+@media (orientation: landscape) and (max-height: 520px) {
+  .touchPosition {
+    bottom: 24px;
+  }
 }
 
 .card {

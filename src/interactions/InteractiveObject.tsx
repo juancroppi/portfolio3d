@@ -4,13 +4,29 @@ import { Color, type Group, MeshStandardMaterial } from 'three';
 import { useInteractionStore } from '../state/interactionStore';
 import { heightAt } from '../world/terrain';
 import { InteractiveObjectModel } from './InteractiveObjectModel';
-import type { InteractiveObjectDef } from './interactionRegistry';
+import { getNextTourObject, type InteractiveObjectDef } from './interactionRegistry';
 
 const MARKER_IDLE = new MeshStandardMaterial({
   color: new Color('#ffe44d'),
   emissive: new Color('#ffb703'),
-  emissiveIntensity: 0.75,
+  emissiveIntensity: 0.7,
   roughness: 0.3,
+  flatShading: true,
+});
+
+const MARKER_NEXT = new MeshStandardMaterial({
+  color: new Color('#fff380'),
+  emissive: new Color('#ff9f1c'),
+  emissiveIntensity: 1.15,
+  roughness: 0.2,
+  flatShading: true,
+});
+
+const MARKER_VISITED = new MeshStandardMaterial({
+  color: new Color('#7dd3fc'),
+  emissive: new Color('#0284c7'),
+  emissiveIntensity: 0.35,
+  roughness: 0.45,
   flatShading: true,
 });
 
@@ -28,12 +44,19 @@ interface InteractiveObjectProps {
 
 /**
  * Representación 3D de un objeto interactivo en el mundo.
- * Coloca el modelo sobre la altura exacta del terreno/estructura y muestra un
- * marcador flotante llamativo (diamante + aro giratorio) que cambia a verde al entrar en rango.
+ * Diferencia visualmente el marcador flotante según estado:
+ * - En rango: verde brillante
+ * - Próxima parada sugerida del recorrido: dorado intenso con pulso más marcado
+ * - Pendiente: dorado normal
+ * - Ya visitado: celeste apagado y más compacto
  */
 export function InteractiveObject({ def }: InteractiveObjectProps) {
   const isActive = useInteractionStore((s) => s.activeObjectId === def.id);
+  const visitedObjectIds = useInteractionStore((s) => s.visitedObjectIds);
   const markerRef = useRef<Group>(null);
+
+  const isVisited = visitedObjectIds.includes(def.id);
+  const isNextRecommended = getNextTourObject(visitedObjectIds)?.id === def.id;
 
   const groundY = useMemo(
     () => heightAt(def.position.x, def.position.z),
@@ -44,13 +67,22 @@ export function InteractiveObject({ def }: InteractiveObjectProps) {
     const marker = markerRef.current;
     if (!marker) return;
     const t = clock.elapsedTime;
-    marker.position.y = def.markerHeight + 0.14 + Math.sin(t * 2.6 + def.position.x) * 0.12;
-    marker.rotation.y = t * (isActive ? 2.4 : 1.2);
-    const pulse = isActive ? 1.25 + Math.sin(t * 5) * 0.08 : 1.0 + Math.sin(t * 2.6) * 0.05;
-    marker.scale.setScalar(pulse);
+    const bobAmp = isNextRecommended ? 0.16 : isVisited ? 0.06 : 0.12;
+    marker.position.y = def.markerHeight + 0.14 + Math.sin(t * 2.6 + def.position.x) * bobAmp;
+    marker.rotation.y = t * (isActive ? 2.4 : isNextRecommended ? 1.8 : isVisited ? 0.7 : 1.2);
+
+    const baseScale = isActive ? 1.25 : isNextRecommended ? 1.16 : isVisited ? 0.72 : 1.0;
+    const pulseAmp = isActive ? 0.08 : isNextRecommended ? 0.09 : isVisited ? 0.02 : 0.05;
+    marker.scale.setScalar(baseScale + Math.sin(t * (isNextRecommended ? 4.2 : 2.6)) * pulseAmp);
   });
 
-  const markerMaterial = isActive ? MARKER_ACTIVE : MARKER_IDLE;
+  const markerMaterial = isActive
+    ? MARKER_ACTIVE
+    : isNextRecommended
+      ? MARKER_NEXT
+      : isVisited
+        ? MARKER_VISITED
+        : MARKER_IDLE;
 
   return (
     <group
@@ -60,7 +92,6 @@ export function InteractiveObject({ def }: InteractiveObjectProps) {
     >
       <InteractiveObjectModel modelType={def.modelType} />
 
-      {/* Marcador flotante llamativo: diamante dorado + aro orbital (pasa a verde en rango) */}
       <group ref={markerRef} position-y={def.markerHeight + 0.14}>
         <mesh material={markerMaterial}>
           <octahedronGeometry args={[0.24, 0]} />

@@ -1,12 +1,20 @@
 import { create } from 'zustand';
-import { getInteractiveObjectById } from '../interactions/interactionRegistry';
+import {
+  getInteractiveObjectByContentId,
+  getInteractiveObjectById,
+} from '../interactions/interactionRegistry';
 import { useInputStore } from './inputStore';
+
+/** Posición y orientación en vivo del jugador para la brújula del HUD (sin re-renders de React). */
+export const liveNavPose = { x: 0, z: 0, cameraYaw: 0 };
 
 interface InteractionState {
   /** ID del objeto interactivo actualmente en rango y seleccionado (o null). */
   activeObjectId: string | null;
   /** ID del contenido HTML abierto actualmente en el modal (o null). */
   openContentId: string | null;
+  /** IDs de objetos interactivos que el usuario ya abrió durante el recorrido. */
+  visitedObjectIds: string[];
   setActiveObject: (id: string | null) => void;
   /** Ejecuta la acción del objeto actualmente seleccionado. */
   activateCurrent: () => void;
@@ -33,24 +41,34 @@ function exitPointerLockAndReleaseInputs(): void {
 export const useInteractionStore = create<InteractionState>()((set, get) => ({
   activeObjectId: null,
   openContentId: null,
+  visitedObjectIds: [],
 
   setActiveObject: (id) =>
     set((state) => (state.activeObjectId === id ? state : { activeObjectId: id })),
 
   activateCurrent: () => {
-    const { activeObjectId, openContentId } = get();
+    const { activeObjectId, openContentId, visitedObjectIds } = get();
     if (openContentId !== null || !activeObjectId) return;
     const obj = getInteractiveObjectById(activeObjectId);
     if (!obj) return;
     if (obj.action.type === 'openModal') {
       exitPointerLockAndReleaseInputs();
-      set({ openContentId: obj.action.contentId });
+      const nextVisited = visitedObjectIds.includes(obj.id)
+        ? visitedObjectIds
+        : [...visitedObjectIds, obj.id];
+      set({ openContentId: obj.action.contentId, visitedObjectIds: nextVisited });
     }
   },
 
   openContentById: (contentId) => {
     exitPointerLockAndReleaseInputs();
-    set({ openContentId: contentId });
+    const obj = getInteractiveObjectByContentId(contentId);
+    const { visitedObjectIds } = get();
+    const nextVisited =
+      obj && !visitedObjectIds.includes(obj.id)
+        ? [...visitedObjectIds, obj.id]
+        : visitedObjectIds;
+    set({ openContentId: contentId, visitedObjectIds: nextVisited });
   },
 
   closeModal: () =>

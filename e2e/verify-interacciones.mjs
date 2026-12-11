@@ -62,7 +62,7 @@ try {
   // === 1. PC: caminar hacia el Cartel de bienvenida (4.5, 4.5), abrir con E, cerrar con Escape ===
   console.log('\n== Etapa 003 · PC (1280x720) ==');
   {
-    const ctx = await browser.newContext({ viewport: { width: 1280, height: 720 } });
+    const ctx = await browser.newContext({ viewport: { width: 1280, height: 720 }, locale: 'es-AR' });
     const page = await ctx.newPage();
     const errors = [];
     page.on('pageerror', (e) => errors.push(e.message));
@@ -75,7 +75,16 @@ try {
     check('Pantalla de inicio presenta el portfolio de Juan Croppi', Boolean(welcomeTitle?.includes('Juan Croppi')));
     await page.screenshot({ path: path.join(OUT, '00-bienvenida.png') });
 
-    await page.getByRole('button', { name: 'Ver detalle técnico' }).click();
+    // Idioma: alternar con el botón flotante ES/EN, comprobar la traducción y volver a ES.
+    const langBtn = page.getByRole('button', { name: /Idioma|Language/ });
+    await langBtn.click();
+    await page.waitForTimeout(200);
+    const playInEnglish = await page.getByRole('button', { name: 'Play', exact: true }).isVisible();
+    check('Cambiar a English traduce el menú inicial', playInEnglish);
+    await langBtn.click();
+    await page.waitForTimeout(200);
+
+    await page.getByRole('button', { name: 'Portfolio profesional' }).click();
     await page.waitForTimeout(300);
     await page.screenshot({ path: path.join(OUT, '00-detalle-tecnico.png') });
     await page.getByRole('button', { name: 'Inicio' }).click();
@@ -87,11 +96,9 @@ try {
     // Captura inicial con capa celeste y objetos interactivos visibles en la pradera.
     await page.screenshot({ path: path.join(OUT, '01-pc-capa-celeste-y-objetos.png') });
 
-    // Acercarse al Cartel de bienvenida (4.5, 4.5): W hasta z≈4, girar a la izquierda (A) y avanzar recto (W).
+    // Acercarse al Cartel de bienvenida (0.0, 4.5): avanzar recto con W.
     const promptBtn = page.locator('[role="status"] button');
-    await holdKeys(page, ['KeyW'], 1400);
-    await holdKeys(page, ['KeyA'], 450);
-    for (let step = 0; step < 12; step++) {
+    for (let step = 0; step < 10; step++) {
       if (await promptBtn.isVisible()) break;
       await holdKeys(page, ['KeyW'], 260);
       await page.waitForTimeout(120);
@@ -132,6 +139,7 @@ try {
       viewport: { width: 390, height: 844 },
       hasTouch: true,
       isMobile: true,
+      locale: 'es-AR',
     });
     const page = await ctx.newPage();
     const errors = [];
@@ -142,11 +150,9 @@ try {
     await page.getByRole('button', { name: 'Jugar' }).tap();
     await page.waitForTimeout(800);
 
-    // Acercarse a la Computadora portátil (-5.5, 3.0): W hasta z≈3, girar a la derecha (D) y avanzar recto (W).
+    // Acercarse al Cartel de bienvenida (0.0, 4.5): avanzar recto con W.
     const promptBtn = page.locator('[role="status"] button');
-    await holdKeys(page, ['KeyW'], 1000);
-    await holdKeys(page, ['KeyD'], 450);
-    for (let step = 0; step < 14; step++) {
+    for (let step = 0; step < 10; step++) {
       if (await promptBtn.isVisible()) break;
       await holdKeys(page, ['KeyW'], 260);
       await page.waitForTimeout(120);

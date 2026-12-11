@@ -5,8 +5,18 @@ import {
   OUTFIT_PALETTE,
   useCharacterStore,
 } from '../state/characterStore';
-import { SENSITIVITY_LIMITS, useSettingsStore } from '../state/settingsStore';
+import { useDiagnosticsStore } from '../state/diagnosticsStore';
+import {
+  GRAPHICS_QUALITY_KEYS,
+  MUSIC_VOLUME_DEFAULT,
+  resolveEffectiveQuality,
+  SENSITIVITY_LIMITS,
+  type GraphicsQuality,
+  useSettingsStore,
+} from '../state/settingsStore';
+import { useI18n } from '../i18n/useI18n';
 import { CharacterPreviewWidget } from './CharacterPreviewWidget';
+import { LanguageButton } from './LanguageButton';
 import styles from './WelcomeScreen.module.css';
 
 interface WelcomeScreenProps {
@@ -20,12 +30,20 @@ interface WelcomeScreenProps {
  */
 export function WelcomeScreen({ webglSupported }: WelcomeScreenProps) {
   const setView = useAppViewStore((s) => s.setView);
+  const { t } = useI18n();
   const [settingsOpen, setSettingsOpen] = useState(false);
   const [customizeOpen, setCustomizeOpen] = useState(false);
 
+  const touchCapable = useDiagnosticsStore((s) => s.device.touchCapable);
   const mouseSensitivity = useSettingsStore((s) => s.mouseSensitivity);
+  const graphicsQuality = useSettingsStore((s) => s.graphicsQuality);
+  const musicVolume = useSettingsStore((s) => s.musicVolume);
   const setMouseSensitivity = useSettingsStore((s) => s.setMouseSensitivity);
+  const setGraphicsQuality = useSettingsStore((s) => s.setGraphicsQuality);
+  const setMusicVolume = useSettingsStore((s) => s.setMusicVolume);
   const resetSettings = useSettingsStore((s) => s.resetSettings);
+
+  const effectiveQuality = resolveEffectiveQuality(graphicsQuality, touchCapable);
 
   const capeColor = useCharacterStore((s) => s.capeColor);
   const outfitTint = useCharacterStore((s) => s.outfitTint);
@@ -36,7 +54,10 @@ export function WelcomeScreen({ webglSupported }: WelcomeScreenProps) {
   const resetCustomization = useCharacterStore((s) => s.resetCustomization);
 
   const multiplier = mouseSensitivity / SENSITIVITY_LIMITS.default;
-  const isDefault = Math.abs(mouseSensitivity - SENSITIVITY_LIMITS.default) < 1e-6;
+  const isDefault =
+    Math.abs(mouseSensitivity - SENSITIVITY_LIMITS.default) < 1e-6 &&
+    graphicsQuality === null &&
+    Math.abs(musicVolume - MUSIC_VOLUME_DEFAULT) < 1e-6;
 
   const handlePlay = () => {
     const isCoarse =
@@ -52,16 +73,17 @@ export function WelcomeScreen({ webglSupported }: WelcomeScreenProps) {
 
   return (
     <div className={styles.screen} role="dialog" aria-modal="true" aria-labelledby="welcome-title">
+      <LanguageButton placement="welcome" />
       <div className={styles.inner}>
         <header className={styles.hero}>
-          <p className={styles.eyebrow}>Portfolio personal de</p>
+          <p className={styles.eyebrow}>{t('welcome.eyebrow')}</p>
           <h1 id="welcome-title" className={styles.title}>
             Juan Croppi
           </h1>
-          <p className={styles.tagline}>Explorá el mundo o consultá el resumen técnico</p>
+          <p className={styles.tagline}>{t('welcome.tagline')}</p>
         </header>
 
-        <nav className={styles.menu} aria-label="Menú principal">
+        <nav className={styles.menu} aria-label={t('welcome.menu')}>
           <button
             type="button"
             className={styles.playBtn}
@@ -71,7 +93,7 @@ export function WelcomeScreen({ webglSupported }: WelcomeScreenProps) {
             <span className={styles.playIcon} aria-hidden="true">
               ▶
             </span>
-            Jugar
+            {t('welcome.play')}
           </button>
 
           <button
@@ -79,7 +101,7 @@ export function WelcomeScreen({ webglSupported }: WelcomeScreenProps) {
             className={styles.menuBtn}
             onClick={() => setView('portfolio')}
           >
-            Ver detalle técnico
+            {t('welcome.technical')}
           </button>
 
           <button
@@ -88,14 +110,14 @@ export function WelcomeScreen({ webglSupported }: WelcomeScreenProps) {
             aria-expanded={settingsOpen}
             onClick={() => setSettingsOpen((v) => !v)}
           >
-            Ajustes {settingsOpen ? '▾' : '▸'}
+            {t('welcome.settings')} {settingsOpen ? '▾' : '▸'}
           </button>
         </nav>
 
         {settingsOpen && (
           <div className={styles.settingsBox}>
             <div className={styles.settingRow}>
-              <label htmlFor="welcome-sensitivity">Sensibilidad de cámara</label>
+              <label htmlFor="welcome-sensitivity">{t('settings.sensitivity')}</label>
               <span className={styles.settingValue}>{multiplier.toFixed(2)}×</span>
             </div>
             <input
@@ -108,27 +130,58 @@ export function WelcomeScreen({ webglSupported }: WelcomeScreenProps) {
               value={mouseSensitivity}
               onChange={(e) => setMouseSensitivity(Number.parseFloat(e.target.value))}
             />
+            <div className={styles.settingRow}>
+              <span>{t('settings.quality')}</span>
+              <span className={styles.settingValue}>{t(GRAPHICS_QUALITY_KEYS[effectiveQuality])}</span>
+            </div>
+            <div className={styles.qualityGroup} role="group" aria-label={t('settings.quality')}>
+              {(['low', 'medium', 'high'] as GraphicsQuality[]).map((level) => (
+                <button
+                  key={level}
+                  type="button"
+                  className={`${styles.qualityBtn} ${effectiveQuality === level ? styles.qualityBtnActive : ''}`}
+                  aria-pressed={effectiveQuality === level}
+                  onClick={() => setGraphicsQuality(level)}
+                >
+                  {t(GRAPHICS_QUALITY_KEYS[level])}
+                </button>
+              ))}
+            </div>
+            <div className={styles.settingRow}>
+              <label htmlFor="welcome-music-volume">{t('settings.music')}</label>
+              <span className={styles.settingValue}>
+                {musicVolume <= 0.001 ? t('settings.musicSilent') : `${Math.round(musicVolume * 100)}%`}
+              </span>
+            </div>
+            <input
+              id="welcome-music-volume"
+              className={styles.slider}
+              type="range"
+              min={0}
+              max={1}
+              step={0.05}
+              value={musicVolume}
+              onChange={(e) => setMusicVolume(Number.parseFloat(e.target.value))}
+            />
             <div className={styles.settingFooter}>
-              <span>Baja · Normal · Alta</span>
+              <span>{t('settings.qualityScale')}</span>
               <button
                 type="button"
                 className={styles.resetLink}
                 disabled={isDefault}
                 onClick={resetSettings}
               >
-                Restablecer
+                {t('settings.reset')}
               </button>
             </div>
           </div>
         )}
 
-        <p className={styles.deviceNotice}>
-          ★ Mejor experiencia en PC · también jugable en celular
-        </p>
+        <p className={styles.deviceNotice}>{t('welcome.deviceNotice')}</p>
       </div>
 
       {webglSupported && (
-        <aside className={styles.characterDock} aria-label="Vista previa y personalización">
+        <aside className={styles.characterDock} aria-label={t('welcome.previewAria')}>
           <div className={styles.previewCard}>
             <div
               className={`${styles.previewCanvas} ${customizeOpen ? styles.previewCanvasExpanded : ''}`}
@@ -141,21 +194,21 @@ export function WelcomeScreen({ webglSupported }: WelcomeScreenProps) {
               aria-expanded={customizeOpen}
               onClick={() => setCustomizeOpen((v) => !v)}
             >
-              Personalizar {customizeOpen ? '▾' : '▸'}
+              {t('welcome.customize')} {customizeOpen ? '▾' : '▸'}
             </button>
           </div>
 
           {customizeOpen && (
-            <div className={styles.customizePopover} aria-label="Personalizar personaje">
+            <div className={styles.customizePopover} aria-label={t('welcome.customizeAria')}>
               <div className={styles.settingRow}>
-                <span>Color de capa</span>
+                <span>{t('customize.capeColor')}</span>
                 <label className={styles.capeToggle}>
                   <input
                     type="checkbox"
                     checked={showCape}
                     onChange={(e) => setShowCape(e.target.checked)}
                   />
-                  Visible
+                  {t('customize.visible')}
                 </label>
               </div>
               <div className={styles.swatches}>
@@ -163,8 +216,8 @@ export function WelcomeScreen({ webglSupported }: WelcomeScreenProps) {
                   <button
                     key={c.id}
                     type="button"
-                    title={c.label}
-                    aria-label={`Capa ${c.label}`}
+                    title={t(c.labelKey)}
+                    aria-label={t('customize.capeAria', { color: t(c.labelKey) })}
                     className={`${styles.swatch} ${capeColor === c.hex ? styles.swatchActive : ''}`}
                     style={{ background: c.hex }}
                     onClick={() => setCapeColor(c.hex)}
@@ -173,15 +226,15 @@ export function WelcomeScreen({ webglSupported }: WelcomeScreenProps) {
               </div>
 
               <div className={styles.settingRow}>
-                <span>Color de traje</span>
+                <span>{t('customize.outfitColor')}</span>
               </div>
               <div className={styles.swatches}>
                 {OUTFIT_PALETTE.map((c) => (
                   <button
                     key={c.id}
                     type="button"
-                    title={c.label}
-                    aria-label={`Traje ${c.label}`}
+                    title={t(c.labelKey)}
+                    aria-label={t('customize.outfitAria', { color: t(c.labelKey) })}
                     className={`${styles.swatch} ${outfitTint === c.hex ? styles.swatchActive : ''}`}
                     style={{ background: c.swatch }}
                     onClick={() => setOutfitTint(c.hex)}
@@ -190,9 +243,9 @@ export function WelcomeScreen({ webglSupported }: WelcomeScreenProps) {
               </div>
 
               <div className={styles.settingFooter}>
-                <span>En vivo</span>
+                <span>{t('customize.live')}</span>
                 <button type="button" className={styles.resetLink} onClick={resetCustomization}>
-                  Restablecer
+                  {t('settings.reset')}
                 </button>
               </div>
             </div>

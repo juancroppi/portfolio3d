@@ -8,6 +8,7 @@ import { Paths } from './Paths';
 import { Rocks } from './Rocks';
 import { SkyLife } from './SkyLife';
 import { TerrainMesh } from './TerrainMesh';
+import { TourSignpost } from './TourSignpost';
 import { Trees } from './Trees';
 import { Vegetation } from './Vegetation';
 import { Water } from './Water';
@@ -32,6 +33,7 @@ export function World() {
       <Mirador />
       <SkyLife />
       <Cats />
+      <TourSignpost />
       <Suspense fallback={null}>
         <Trees />
         <Vegetation />

@@ -1,15 +1,18 @@
+import { useI18n } from '../i18n/useI18n';
+import { LanguageSwitch } from './LanguageSwitch';
 import styles from './WebGLFallback.module.css';
 
-/** Ejemplo de secciones. En la versión final, la navegación real saldrá de ContentSystem. */
-const PLACEHOLDER_SECTIONS = [
-  'Presentación personal',
-  'Conocimientos y herramientas',
-  'Proyectos profesionales',
-  'Experiencia laboral',
-  'Formación y contacto',
-];
+/** Secciones de ejemplo de la navegación alternativa (placeholder hasta la versión final). */
+const PLACEHOLDER_SECTION_KEYS = [
+  'fallback.section1',
+  'fallback.section2',
+  'fallback.section3',
+  'fallback.section4',
+  'fallback.section5',
+] as const;
 
 interface WebGLFallbackProps {
+  /** `'no-context'`, `'engine'` (fallo del motor 3D) o un mensaje del navegador. */
   reason?: string;
 }
 
@@ -18,18 +21,27 @@ interface WebGLFallbackProps {
  * Muestra una navegación convencional (placeholder en esta tarea).
  */
 export function WebGLFallback({ reason }: WebGLFallbackProps) {
+  const { t } = useI18n();
+
+  const reasonText =
+    reason === 'no-context'
+      ? t('fallback.reasonNoContext')
+      : reason === 'engine'
+        ? t('fallback.reasonEngine')
+        : reason;
+
   return (
     <section className={styles.fallback} aria-labelledby="fallback-title">
-      <h1 id="fallback-title" className={styles.title}>Portfolio World</h1>
+      <LanguageSwitch />
+      <h1 id="fallback-title" className={styles.title}>{t('fallback.title')}</h1>
       <p className={styles.text}>
-        Tu navegador no pudo iniciar la experiencia 3D{reason ? ` (${reason})` : ''}. Puedes consultar las secciones
-        de forma convencional:
+        {t('fallback.text', { reason: reasonText ? ` (${reasonText})` : '' })}
       </p>
-      <nav aria-label="Navegación alternativa">
+      <nav aria-label={t('fallback.nav')}>
         <ul className={styles.list}>
-          {PLACEHOLDER_SECTIONS.map((section) => (
-            <li key={section}>
-              <span className={styles.item}>{section}</span>
+          {PLACEHOLDER_SECTION_KEYS.map((key) => (
+            <li key={key}>
+              <span className={styles.item}>{t(key)}</span>
             </li>
           ))}
         </ul>

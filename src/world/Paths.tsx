@@ -32,12 +32,20 @@ export function Paths() {
         const a = path.points[i];
         const b = path.points[i + 1];
         const segLen = Math.hypot(b.x - a.x, b.z - a.z);
-        const steps = Math.max(1, Math.floor(segLen / 3.4));
+        if (segLen < 0.1) continue;
+        // Normal perpendicular al segmento para ubicar las piedras en los bordes del camino
+        const nx = -(b.z - a.z) / segLen;
+        const nz = (b.x - a.x) / segLen;
+        const edgeOffset = path.width * 0.58 + 0.35;
+        const steps = Math.max(1, Math.floor(segLen / 7.5));
         for (let s = 0; s < steps; s++) {
-          const t = (s + 0.35 + rand() * 0.3) / steps;
-          const x = a.x + (b.x - a.x) * t + (rand() - 0.5) * 0.9;
-          const z = a.z + (b.z - a.z) * t + (rand() - 0.5) * 0.9;
-          if (isInWater(x, z) || isOnBridge(x, z, 0.8) || isOnDock(x, z, 0.8) || isOnMirador(x, z, 0.8)) {
+          if (rand() < 0.35) continue;
+          const t = (s + 0.3 + rand() * 0.4) / steps;
+          const side = rand() < 0.5 ? 1 : -1;
+          const dist = edgeOffset + rand() * 0.35;
+          const x = a.x + (b.x - a.x) * t + nx * side * dist;
+          const z = a.z + (b.z - a.z) * t + nz * side * dist;
+          if (isInWater(x, z) || isOnBridge(x, z, 1.0) || isOnDock(x, z, 1.0) || isOnMirador(x, z, 1.0)) {
             continue;
           }
           list.push({
@@ -45,8 +53,8 @@ export function Paths() {
             y: terrainHeightAt(x, z) + 0.015,
             z,
             rotY: rand() * Math.PI * 2,
-            scaleX: 0.28 + rand() * 0.22,
-            scaleZ: 0.22 + rand() * 0.18,
+            scaleX: 0.24 + rand() * 0.18,
+            scaleZ: 0.2 + rand() * 0.16,
           });
         }
       }

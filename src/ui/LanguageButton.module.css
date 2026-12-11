@@ -1,0 +1,38 @@
+.button {
+  position: fixed;
+  top: 12px;
+  z-index: 25;
+  appearance: none;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: 1px solid #3f3f46;
+  border-radius: 8px;
+  background: rgba(12, 12, 14, 0.85);
+  color: #f4f4f5;
+  font: 700 12px/1 system-ui, -apple-system, sans-serif;
+  letter-spacing: 0.04em;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  backdrop-filter: blur(6px);
+}
+
+.button:hover {
+  background: #18181b;
+  border-color: #71717a;
+}
+
+.button:focus-visible {
+  outline: 2px solid #f4f4f5;
+  outline-offset: 2px;
+}
+
+.hud {
+  right: 100px;
+}
+
+.welcome {
+  right: 12px;
+  z-index: 35;
+}

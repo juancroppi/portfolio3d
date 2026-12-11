@@ -3,13 +3,15 @@ import { Sky } from '@react-three/drei';
 interface SceneLightingProps {
   /** En escritorio se activan sombras suaves y económicas; en táctil se prioriza fluidez. */
   shadowsEnabled: boolean;
+  /** Resolución del mapa de sombras (px por lado). Media usa 512 y Alta 1024. */
+  shadowMapSize?: number;
 }
 
 /**
  * Ambientación natural: cielo con sol, luz solar cálida, luz hemisférica y niebla suave.
  * Usa solo 1 luz direccional + 1 hemisférica + 1 ambiental para mantener costo mínimo en GPU.
  */
-export function SceneLighting({ shadowsEnabled }: SceneLightingProps) {
+export function SceneLighting({ shadowsEnabled, shadowMapSize = 1024 }: SceneLightingProps) {
   return (
     <>
       <Sky
@@ -28,8 +30,8 @@ export function SceneLighting({ shadowsEnabled }: SceneLightingProps) {
         intensity={1.75}
         color="#ffebd2"
         castShadow={shadowsEnabled}
-        shadow-mapSize-width={1024}
-        shadow-mapSize-height={1024}
+        shadow-mapSize-width={shadowMapSize}
+        shadow-mapSize-height={shadowMapSize}
         shadow-camera-near={15}
         shadow-camera-far={185}
         shadow-camera-left={-60}

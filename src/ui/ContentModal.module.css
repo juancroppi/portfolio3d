@@ -185,6 +185,52 @@
   border-color: #d4d4d8;
 }
 
+.directActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.actionPrimary {
+  display: inline-flex;
+  align-items: center;
+  padding: 7px 12px;
+  border-radius: 7px;
+  border: 1px solid #f4f4f5;
+  background: #f4f4f5;
+  color: #0c0c0e;
+  font-size: 12px;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.actionPrimary:hover {
+  background: #e4e4e7;
+}
+
+.actionSecondary {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  padding: 7px 12px;
+  border-radius: 7px;
+  border: 1px solid #3f3f46;
+  background: rgba(255, 255, 255, 0.06);
+  color: #f4f4f5;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.actionSecondary:hover {
+  background: rgba(255, 255, 255, 0.14);
+  border-color: #71717a;
+}
+
 @media (max-width: 520px) {
   .modal {
     max-height: 86vh;

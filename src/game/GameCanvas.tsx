@@ -11,10 +11,12 @@ import { DiagnosticsProbe } from '../diagnostics/DiagnosticsProbe';
 import { InteractionManager } from '../interactions/InteractionManager';
 import { ErrorBoundary } from '../shared/ErrorBoundary';
 import { useDiagnosticsStore } from '../state/diagnosticsStore';
+import { resolveEffectiveQuality, useSettingsStore } from '../state/settingsStore';
 import { CAMERA_COLLISION_CIRCLES, COLLISION_CIRCLES } from '../world/worldLayout';
 import { SceneLighting } from '../world/SceneLighting';
 import { World } from '../world/World';
 import { WebGLFallback } from '../ui/WebGLFallback';
+import { translateNow } from '../i18n/useI18n';
 
 /**
  * Escena 3D completa. Solo compone piezas: la lógica vive en controller/, camera/, etc.
@@ -27,16 +29,24 @@ export function GameCanvas() {
   const touchLayout = useDiagnosticsStore((s) => s.device.touchCapable);
   const addError = useDiagnosticsStore((s) => s.addError);
   const setCharacterStatus = useDiagnosticsStore((s) => s.setCharacterStatus);
+  const graphicsQuality = useSettingsStore((s) => s.graphicsQuality);
 
-  const maxPixelRatio = touchLayout ? RENDER_CONFIG.touchMaxPixelRatio : RENDER_CONFIG.desktopMaxPixelRatio;
+  const effectiveQuality = resolveEffectiveQuality(graphicsQuality, touchLayout);
+  const shadowsEnabled = effectiveQuality !== 'low';
+  const dprRange: [number, number] =
+    effectiveQuality === 'high'
+      ? [1, touchLayout ? 1.75 : RENDER_CONFIG.desktopMaxPixelRatio]
+      : effectiveQuality === 'medium'
+        ? [0.9, touchLayout ? 1.1 : 1.2]
+        : [RENDER_CONFIG.minPixelRatio, 1];
 
   return (
     <ErrorBoundary
-      fallback={<WebGLFallback reason="El motor 3D falló al inicializarse." />}
+      fallback={<WebGLFallback reason="engine" />}
       onError={(error) => addError('render', error.message)}
     >
       <Canvas
-        dpr={[RENDER_CONFIG.minPixelRatio, maxPixelRatio]}
+        dpr={dprRange}
         camera={{
           fov: CAMERA_CONFIG.fov,
           near: CAMERA_CONFIG.near,
@@ -44,13 +54,16 @@ export function GameCanvas() {
           position: [0, 3, -7],
         }}
         gl={{ antialias: !touchLayout, powerPreference: 'high-performance', alpha: false }}
-        shadows={!touchLayout}
+        shadows
       >
         <PerformanceMonitor>
           <AdaptiveDpr />
         </PerformanceMonitor>
 
-        <SceneLighting shadowsEnabled={!touchLayout} />
+        <SceneLighting
+          shadowsEnabled={shadowsEnabled}
+          shadowMapSize={effectiveQuality === 'medium' ? 256 : 1024}
+        />
         <World />
         <InteractionManager runtime={runtime} />
 
@@ -60,7 +73,7 @@ export function GameCanvas() {
           fallback={<EmergencyAvatar runtime={runtime} />}
           onError={(error) => {
             setCharacterStatus('fallback');
-            addError('personaje', `No se pudo cargar el modelo: ${error.message}`);
+            addError('personaje', translateNow('error.modelLoad', { message: error.message }));
           }}
         >
           <Suspense fallback={null}>

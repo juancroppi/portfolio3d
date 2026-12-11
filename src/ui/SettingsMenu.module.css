@@ -96,3 +96,35 @@
   opacity: 0.4;
   cursor: default;
 }
+
+.qualityGroup {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+}
+
+.qualityBtn {
+  appearance: none;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: rgba(255, 255, 255, 0.06);
+  color: #e4e4e7;
+  padding: 6px 8px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.qualityBtn:hover {
+  background: rgba(255, 255, 255, 0.14);
+}
+
+.qualityBtnActive {
+  border-color: #f4f4f5;
+  background: #f4f4f5;
+  color: #0c0c0e;
+}
+
+.qualityBtnActive:hover {
+  background: #e4e4e7;
+}

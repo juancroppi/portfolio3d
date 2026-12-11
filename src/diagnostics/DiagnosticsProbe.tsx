@@ -1,5 +1,6 @@
 import { useEffect, useRef } from 'react';
 import { useFrame, useThree } from '@react-three/fiber';
+import { translateNow } from '../i18n/useI18n';
 import { RENDER_CONFIG } from '../config/gameConfig';
 import type { PlayerRuntime } from '../character/avatarRuntime';
 import { useDiagnosticsStore } from '../state/diagnosticsStore';
@@ -30,7 +31,7 @@ export function DiagnosticsProbe({ runtime }: DiagnosticsProbeProps) {
     const canvas = gl.domElement;
     const onContextLost = (event: Event) => {
       event.preventDefault();
-      useDiagnosticsStore.getState().addError('webgl', 'Se perdió el contexto WebGL.');
+      useDiagnosticsStore.getState().addError('webgl', translateNow('error.webglLost'));
     };
     canvas.addEventListener('webglcontextlost', onContextLost);
     return () => canvas.removeEventListener('webglcontextlost', onContextLost);

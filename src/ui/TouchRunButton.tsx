@@ -1,10 +1,12 @@
 import { useState, type PointerEvent as ReactPointerEvent } from 'react';
+import { useI18n } from '../i18n/useI18n';
 import { useInputStore } from '../state/inputStore';
 import styles from './TouchControls.module.css';
 
 /** Botón para mantener pulsado y correr (equivale a Shift). */
 export function TouchRunButton() {
   const [held, setHeld] = useState(false);
+  const { t } = useI18n();
 
   const press = (event: ReactPointerEvent<HTMLButtonElement>) => {
     event.currentTarget.setPointerCapture(event.pointerId);
@@ -29,7 +31,7 @@ export function TouchRunButton() {
       onLostPointerCapture={release}
       onContextMenu={(event) => event.preventDefault()}
     >
-      Correr
+      {t('touch.run')}
     </button>
   );
 }

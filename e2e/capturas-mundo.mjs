@@ -50,7 +50,7 @@ const browser = await chromium.launch({
 });
 
 try {
-  const ctx = await browser.newContext({ viewport: { width: 1280, height: 720 } });
+  const ctx = await browser.newContext({ viewport: { width: 1280, height: 720 }, locale: 'es-AR' });
   const page = await ctx.newPage();
   await routeDist(page);
   await page.goto(ORIGIN, { waitUntil: 'domcontentloaded' });

@@ -1,5 +1,6 @@
 import { useEffect } from 'react';
 import { readOrientation } from '../device/deviceInfo';
+import { translateNow } from '../i18n/useI18n';
 import { useDiagnosticsStore } from '../state/diagnosticsStore';
 import { useInputStore } from '../state/inputStore';
 
@@ -19,7 +20,7 @@ export function useDeviceEnvironment(): void {
     };
 
     const onWindowError = (event: ErrorEvent) => {
-      useDiagnosticsStore.getState().addError('window', event.message || 'Error desconocido');
+      useDiagnosticsStore.getState().addError('window', event.message || translateNow('error.unknown'));
     };
 
     const onUnhandledRejection = (event: PromiseRejectionEvent) => {

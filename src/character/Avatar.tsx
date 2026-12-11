@@ -1,5 +1,6 @@
 import { useEffect, useRef } from 'react';
 import { useFrame } from '@react-three/fiber';
+import { translateNow } from '../i18n/useI18n';
 import { useAnimations, useGLTF } from '@react-three/drei';
 import {
   Color,
@@ -117,7 +118,7 @@ export function Avatar({ runtime }: AvatarProps) {
       if (!next) {
         if (!reportedMissingClipRef.current) {
           reportedMissingClipRef.current = true;
-          addError('character', `El modelo no tiene la animación "${clipName}".`);
+          addError('character', translateNow('error.missingAnimation', { clip: clipName }));
         }
         return;
       }

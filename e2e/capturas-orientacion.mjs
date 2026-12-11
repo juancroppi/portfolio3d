@@ -18,7 +18,7 @@ const MIME = { '.html': 'text/html', '.js': 'application/javascript', '.css': 't
 await mkdir(OUT, { recursive: true });
 
 const browser = await chromium.launch({ channel: 'msedge', headless: true, args: ['--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
-const page = await (await browser.newContext({ viewport: { width: 1280, height: 720 } })).newPage();
+const page = await (await browser.newContext({ viewport: { width: 1280, height: 720 }, locale: 'es-AR' })).newPage();
 await page.route('**/*', async (route) => {
   const url = new URL(route.request().url());
   let rel = decodeURIComponent(url.pathname);

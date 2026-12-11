@@ -1,29 +1,48 @@
 import { useState } from 'react';
 import { useAppViewStore } from '../state/appViewStore';
-import { SENSITIVITY_LIMITS, useSettingsStore } from '../state/settingsStore';
+import { useDiagnosticsStore } from '../state/diagnosticsStore';
+import {
+  GRAPHICS_QUALITY_KEYS,
+  MUSIC_VOLUME_DEFAULT,
+  resolveEffectiveQuality,
+  SENSITIVITY_LIMITS,
+  type GraphicsQuality,
+  useSettingsStore,
+} from '../state/settingsStore';
+import { useI18n } from '../i18n/useI18n';
 import styles from './SettingsMenu.module.css';
 
 /**
  * Botón y panel desplegable de ajustes del usuario.
- * Por ahora permite ajustar la sensibilidad de la cámara con mouse y volver al inicio.
+ * Permite sensibilidad de cámara, calidad gráfica y música, y volver al inicio.
  */
 export function SettingsMenu() {
   const [open, setOpen] = useState(false);
   const setView = useAppViewStore((s) => s.setView);
+  const { t } = useI18n();
+  const touchCapable = useDiagnosticsStore((s) => s.device.touchCapable);
   const mouseSensitivity = useSettingsStore((s) => s.mouseSensitivity);
+  const graphicsQuality = useSettingsStore((s) => s.graphicsQuality);
+  const musicVolume = useSettingsStore((s) => s.musicVolume);
   const setMouseSensitivity = useSettingsStore((s) => s.setMouseSensitivity);
+  const setGraphicsQuality = useSettingsStore((s) => s.setGraphicsQuality);
+  const setMusicVolume = useSettingsStore((s) => s.setMusicVolume);
   const resetSettings = useSettingsStore((s) => s.resetSettings);
 
+  const effectiveQuality = resolveEffectiveQuality(graphicsQuality, touchCapable);
   const multiplier = mouseSensitivity / SENSITIVITY_LIMITS.default;
-  const isDefault = Math.abs(mouseSensitivity - SENSITIVITY_LIMITS.default) < 1e-6;
+  const isDefault =
+    Math.abs(mouseSensitivity - SENSITIVITY_LIMITS.default) < 1e-6 &&
+    graphicsQuality === null &&
+    Math.abs(musicVolume - MUSIC_VOLUME_DEFAULT) < 1e-6;
 
   return (
     <div className={styles.wrapper}>
       <button
         type="button"
         className={styles.toggle}
-        aria-label="Ajustes"
-        title="Ajustes"
+        aria-label={t('settings.label')}
+        title={t('settings.label')}
         aria-expanded={open}
         aria-controls="settings-panel"
         onClick={() => setOpen((v) => !v)}
@@ -45,10 +64,10 @@ export function SettingsMenu() {
       </button>
 
       {open && (
-        <section id="settings-panel" className={styles.panel} aria-label="Ajustes">
+        <section id="settings-panel" className={styles.panel} aria-label={t('settings.label')}>
           <div className={styles.field}>
             <div className={styles.labelRow}>
-              <label htmlFor="camera-sensitivity">Sensibilidad de cámara</label>
+              <label htmlFor="camera-sensitivity">{t('settings.sensitivity')}</label>
               <span className={styles.value}>{multiplier.toFixed(2)}×</span>
             </div>
             <input
@@ -62,10 +81,49 @@ export function SettingsMenu() {
               onChange={(e) => setMouseSensitivity(Number.parseFloat(e.target.value))}
             />
             <div className={styles.scaleHints}>
-              <span>Baja</span>
-              <span>Normal</span>
-              <span>Alta</span>
+              <span>{t('settings.sensLow')}</span>
+              <span>{t('settings.sensNormal')}</span>
+              <span>{t('settings.sensHigh')}</span>
             </div>
+          </div>
+
+          <div className={styles.field}>
+            <div className={styles.labelRow}>
+              <span>{t('settings.quality')}</span>
+              <span className={styles.value}>{t(GRAPHICS_QUALITY_KEYS[effectiveQuality])}</span>
+            </div>
+            <div className={styles.qualityGroup} role="group" aria-label={t('settings.quality')}>
+              {(['low', 'medium', 'high'] as GraphicsQuality[]).map((level) => (
+                <button
+                  key={level}
+                  type="button"
+                  className={`${styles.qualityBtn} ${effectiveQuality === level ? styles.qualityBtnActive : ''}`}
+                  aria-pressed={effectiveQuality === level}
+                  onClick={() => setGraphicsQuality(level)}
+                >
+                  {t(GRAPHICS_QUALITY_KEYS[level])}
+                </button>
+              ))}
+            </div>
+          </div>
+
+          <div className={styles.field}>
+            <div className={styles.labelRow}>
+              <label htmlFor="music-volume">{t('settings.music')}</label>
+              <span className={styles.value}>
+                {musicVolume <= 0.001 ? t('settings.musicSilent') : `${Math.round(musicVolume * 100)}%`}
+              </span>
+            </div>
+            <input
+              id="music-volume"
+              className={styles.slider}
+              type="range"
+              min={0}
+              max={1}
+              step={0.05}
+              value={musicVolume}
+              onChange={(e) => setMusicVolume(Number.parseFloat(e.target.value))}
+            />
           </div>
 
           <button
@@ -74,7 +132,7 @@ export function SettingsMenu() {
             disabled={isDefault}
             onClick={resetSettings}
           >
-            Restablecer
+            {t('settings.reset')}
           </button>
 
           <button
@@ -85,7 +143,7 @@ export function SettingsMenu() {
               setView('welcome');
             }}
           >
-            Volver al inicio
+            {t('settings.backHome')}
           </button>
         </section>
       )}

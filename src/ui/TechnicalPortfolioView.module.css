@@ -7,6 +7,7 @@
   font-family: 'Cascadia Code', 'JetBrains Mono', 'Fira Code', Consolas, 'Courier New',
     ui-monospace, monospace;
   overflow-y: auto;
+  scroll-behavior: smooth;
   touch-action: pan-y;
   user-select: text;
 }
@@ -157,6 +158,7 @@
 .section {
   border-top: 1px solid #27272a;
   padding-top: 28px;
+  scroll-margin-top: 76px;
   display: flex;
   flex-direction: column;
   gap: 20px;
@@ -296,6 +298,77 @@
 
 .contactLink:hover {
   text-decoration-color: #f4f4f5;
+}
+
+.heroActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 20px;
+}
+
+.cvBtn {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid #f4f4f5;
+  background: #f4f4f5;
+  color: #0c0c0e;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  padding: 8px 14px;
+  border-radius: 8px;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.cvBtn:hover {
+  background: #e4e4e7;
+}
+
+.actionBtn {
+  appearance: none;
+  border: 1px solid #3f3f46;
+  background: transparent;
+  color: #e4e4e7;
+  font: inherit;
+  font-size: 13px;
+  padding: 8px 12px;
+  border-radius: 8px;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.actionBtn:hover {
+  border-color: #71717a;
+  background: #18181b;
+  color: #f4f4f5;
+}
+
+.contactInline {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.copyInlineBtn {
+  appearance: none;
+  border: 1px solid #3f3f46;
+  background: transparent;
+  color: #d4d4d8;
+  font: inherit;
+  font-size: 12px;
+  padding: 3px 8px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.copyInlineBtn:hover {
+  border-color: #71717a;
+  background: #18181b;
+  color: #f4f4f5;
 }
 
 @media (max-width: 620px) {

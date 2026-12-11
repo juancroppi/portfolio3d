@@ -1,7 +1,7 @@
 import { useFrame } from '@react-three/fiber';
 import { useRef } from 'react';
 import type { PlayerRuntime } from '../character/avatarRuntime';
-import { useInteractionStore } from '../state/interactionStore';
+import { liveNavPose, useInteractionStore } from '../state/interactionStore';
 import { InteractiveObject } from './InteractiveObject';
 import { INTERACTIVE_OBJECTS } from './interactionRegistry';
 import { selectNearestInteractable } from './proximity';
@@ -21,6 +21,10 @@ export function InteractionManager({ runtime }: InteractionManagerProps) {
   const elapsedRef = useRef(0);
 
   useFrame((_, delta) => {
+    liveNavPose.x = runtime.x;
+    liveNavPose.z = runtime.z;
+    liveNavPose.cameraYaw = runtime.cameraYaw;
+
     elapsedRef.current += delta;
     if (elapsedRef.current < PROXIMITY_CHECK_INTERVAL) return;
     elapsedRef.current = 0;

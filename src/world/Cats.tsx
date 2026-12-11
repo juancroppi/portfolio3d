@@ -1,21 +1,11 @@
-import { useMemo, useRef } from 'react';
+import { useEffect, useMemo, useRef } from 'react';
 import { useFrame } from '@react-three/fiber';
 import * as THREE from 'three';
+import { CAT_PHRASES } from '../i18n/messages';
+import { useLanguageStore } from '../i18n/languageStore';
 import { useDiagnosticsStore } from '../state/diagnosticsStore';
 import { terrainHeightAt } from './terrain';
 
-const CAT_PHRASES = [
-  '¡Miau!',
-  'Miau miau~',
-  'Grrr...',
-  'Prrr ♥',
-  '¿Comida?',
-  'Mrrrow~',
-  'Dame mimos',
-  '¡Miaaau!',
-  'Ronroneo...',
-  'Zzz...',
-] as const;
 const MEOW_DISTANCE = 3.8;
 const PHRASE_DURATION_SECONDS = 5.5;
 
@@ -39,8 +29,18 @@ const CATS: CatConfig[] = [
   {
     name: 'Chuky',
     bodyColor: '#8d949e',
-    accentColor: '#565c66',
+    accentColor: '#464b54',
     bellyColor: '#f5f4f0',
+    spots: [
+      // Rayas atigradas en el lomo (gris oscuro y marrón grisáceo)
+      { pos: [0, 0.25, 0.12], scale: [0.25, 0.14, 0.055], color: '#464b54' },
+      { pos: [0, 0.25, 0.02], scale: [0.25, 0.14, 0.055], color: '#7a6f66' },
+      { pos: [0, 0.25, -0.08], scale: [0.25, 0.14, 0.055], color: '#464b54' },
+      { pos: [0, 0.25, -0.17], scale: [0.25, 0.14, 0.05], color: '#7a6f66' },
+      // Detalle atigrado en la cabeza
+      { pos: [0, 0.445, 0.25], scale: [0.14, 0.02, 0.08], color: '#464b54' },
+      { pos: [0, 0.37, 0.18], scale: [0.23, 0.06, 0.05], color: '#7a6f66' },
+    ],
     waypoints: [
       { x: 1.8, z: 2.2 },
       { x: 6.2, z: 6.8 },
@@ -143,10 +143,17 @@ function LowPolyCat({ config }: { config: CatConfig }) {
   const lastPhraseIdxRef = useRef(-1);
 
   const labelTexture = useMemo(() => createNameTagTexture(config.name), [config.name]);
+  // Los globos se regeneran al cambiar de idioma; las texturas anteriores se liberan.
+  const language = useLanguageStore((s) => s.language);
   const speechTextures = useMemo(
-    () => CAT_PHRASES.map((phrase) => createSpeechBubbleTexture(phrase)),
-    [],
+    () => CAT_PHRASES[language].map((phrase) => createSpeechBubbleTexture(phrase)),
+    [language],
   );
+  useEffect(() => {
+    // Fuerza a elegir de nuevo la frase en el próximo cuadro con las texturas del idioma actual.
+    lastPhraseIdxRef.current = -1;
+    return () => speechTextures.forEach((tex) => tex.dispose());
+  }, [speechTextures]);
 
   // Precalcula longitudes de segmentos para recorrer el circuito a velocidad constante
   const pathMeta = useMemo(() => {

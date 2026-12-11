@@ -201,6 +201,8 @@ function buildWorldLayout() {
       if (isInWater(x, z)) continue;
       if (pathFactorAt(x, z) > 0.08) continue;
       if (isInReservedArea(x, z, 1.0)) continue;
+      // Despeja la vista panorámica justo al frente del mirador (-4, 34) mirando hacia el centro del mapa.
+      if (x > -11 && x < 4 && z > 20 && z < 33) continue;
 
       const y = terrainHeightAt(x, z);
       if (y < WORLD_CONFIG.waterLevel + 0.45 || y > 5.4) continue;
@@ -280,8 +282,12 @@ function buildWorldLayout() {
     let attempts = 0;
     while (placed < count && attempts < count * 28) {
       attempts++;
-      const x = bounds.minX + rand() * (bounds.maxX - bounds.minX);
+      let x = bounds.minX + rand() * (bounds.maxX - bounds.minX);
       const z = bounds.minZ + rand() * (bounds.maxZ - bounds.minZ);
+      // Si una roca cae justo frente al mirador (-4, 34), la corre al costado para despejar la vista.
+      if (x > -9 && x < 2 && z > 24 && z < 33) {
+        x += x < -3.5 ? -5.5 : 5.5;
+      }
       if (Math.abs(x) > limit || Math.abs(z) > limit) continue;
       if (isInWater(x, z)) continue;
       if (pathFactorAt(x, z) > 0.08) continue;

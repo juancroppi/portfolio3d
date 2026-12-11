@@ -1,6 +1,7 @@
 import { useRef, useState, type PointerEvent as ReactPointerEvent } from 'react';
 import { JOYSTICK_CONFIG } from '../config/gameConfig';
 import { joystickVectorFromPointer } from '../input/joystickMath';
+import { useI18n } from '../i18n/useI18n';
 import { useInputStore } from '../state/inputStore';
 import styles from './TouchControls.module.css';
 
@@ -19,6 +20,7 @@ export function TouchJoystick() {
   const baseRef = useRef<HTMLDivElement>(null);
   const activePointerRef = useRef<number | null>(null);
   const [knob, setKnob] = useState<KnobOffset>(CENTER);
+  const { t } = useI18n();
 
   const updateFromPointer = (event: ReactPointerEvent<HTMLDivElement>) => {
     const base = baseRef.current;
@@ -78,7 +80,7 @@ export function TouchJoystick() {
       onPointerCancel={onPointerEnd}
       onLostPointerCapture={onPointerEnd}
       role="application"
-      aria-label="Joystick de desplazamiento"
+      aria-label={t('touch.joystick')}
     >
       <div
         className={styles.knob}

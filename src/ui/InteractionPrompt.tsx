@@ -1,4 +1,6 @@
 import { getInteractiveObjectById } from '../interactions/interactionRegistry';
+import { getObjectText } from '../data/profileData';
+import { useI18n } from '../i18n/useI18n';
 import { useDiagnosticsStore } from '../state/diagnosticsStore';
 import { useInputStore } from '../state/inputStore';
 import { useInteractionStore } from '../state/interactionStore';
@@ -15,11 +17,13 @@ export function InteractionPrompt() {
   const activateCurrent = useInteractionStore((s) => s.activateCurrent);
   const touchCapable = useDiagnosticsStore((s) => s.device.touchCapable);
   const inputMode = useInputStore((s) => s.inputMode);
+  const { language, t } = useI18n();
 
   if (!activeObjectId || openContentId !== null) return null;
 
   const obj = getInteractiveObjectById(activeObjectId);
-  if (!obj) return null;
+  const text = obj ? getObjectText(obj.id, language) : null;
+  if (!obj || !text) return null;
 
   const isTouch = touchCapable || inputMode === 'touch';
 
@@ -33,16 +37,16 @@ export function InteractionPrompt() {
         type="button"
         className={styles.card}
         onClick={activateCurrent}
-        aria-label={`Interactuar con ${obj.name}`}
+        aria-label={t('interact.aria', { name: text.name })}
       >
         {!isTouch && <span className={styles.keycap}>E</span>}
         <span className={styles.text}>
-          <strong className={styles.title}>{obj.name}</strong>
+          <strong className={styles.title}>{text.name}</strong>
           <span className={styles.subtitle}>
-            {isTouch ? 'Tocá para abrir' : obj.shortDescription}
+            {isTouch ? t('interact.tapToOpen') : text.shortDescription}
           </span>
         </span>
-        {isTouch && <span className={styles.touchBadge}>Abrir</span>}
+        {isTouch && <span className={styles.touchBadge}>{t('interact.open')}</span>}
       </button>
     </div>
   );

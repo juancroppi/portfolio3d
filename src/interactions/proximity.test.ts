@@ -17,7 +17,7 @@ describe('registro de objetos interactivos y contenidos', () => {
       expect(Math.abs(obj.position.x)).toBeLessThan(WORLD_CONFIG.halfSize);
       expect(Math.abs(obj.position.z)).toBeLessThan(WORLD_CONFIG.halfSize);
       expect(obj.interactionRange).toBeGreaterThan(1.5);
-      const content = getInteractionContent(obj.contentId);
+      const content = getInteractionContent(obj.contentId, 'es');
       expect(content).not.toBeNull();
       expect(content?.title.length).toBeGreaterThan(0);
     }
@@ -27,9 +27,7 @@ describe('registro de objetos interactivos y contenidos', () => {
 describe('selectNearestInteractable (proximidad y mirada)', () => {
   const objA: InteractiveObjectDef = {
     id: 'a',
-    name: 'Objeto A',
     category: 'intro',
-    shortDescription: 'A',
     sector: 'pradera',
     position: { x: 0, z: 3 },
     rotationY: 0,
@@ -43,7 +41,6 @@ describe('selectNearestInteractable (proximidad y mirada)', () => {
   const objB: InteractiveObjectDef = {
     ...objA,
     id: 'b',
-    name: 'Objeto B',
     position: { x: 3, z: 0 },
   };
 

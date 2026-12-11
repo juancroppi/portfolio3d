@@ -1,5 +1,7 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
+import { SHARED_PROFILE } from '../data/profileShared';
 import { getInteractionContent } from '../interactions/interactionContent';
+import { useI18n } from '../i18n/useI18n';
 import { useInteractionStore } from '../state/interactionStore';
 import styles from './ContentModal.module.css';
 
@@ -11,6 +13,17 @@ export function ContentModal() {
   const openContentId = useInteractionStore((s) => s.openContentId);
   const closeModal = useInteractionStore((s) => s.closeModal);
   const closeBtnRef = useRef<HTMLButtonElement>(null);
+  const { language, t } = useI18n();
+  const [copied, setCopied] = useState(false);
+
+  const handleCopyEmail = () => {
+    navigator.clipboard?.writeText(SHARED_PROFILE.email).then(() => {
+      setCopied(true);
+      window.setTimeout(() => setCopied(false), 2000);
+    }).catch(() => {
+      // Clipboard no disponible en contexto no seguro.
+    });
+  };
 
   useEffect(() => {
     if (openContentId) {
@@ -20,7 +33,7 @@ export function ContentModal() {
 
   if (!openContentId) return null;
 
-  const content = getInteractionContent(openContentId);
+  const content = getInteractionContent(openContentId, language);
   if (!content) return null;
 
   return (
@@ -44,7 +57,7 @@ export function ContentModal() {
             type="button"
             className={styles.closeIcon}
             onClick={closeModal}
-            aria-label="Cerrar ventana"
+            aria-label={t('modal.closeAria')}
           >
             ✕
           </button>
@@ -66,13 +79,55 @@ export function ContentModal() {
             ))}
           </div>
 
+          {openContentId === 'content-contact' && (
+            <div className={styles.directActions}>
+              <a className={styles.actionPrimary} href={`mailto:${SHARED_PROFILE.email}`}>
+                {t('pro.contact.sendEmail')}
+              </a>
+              <button type="button" className={styles.actionSecondary} onClick={handleCopyEmail}>
+                {copied ? t('pro.contact.emailCopied') : t('pro.contact.copyEmail')}
+              </button>
+              <a
+                className={styles.actionSecondary}
+                href={SHARED_PROFILE.whatsappUrl}
+                target="_blank"
+                rel="noreferrer"
+              >
+                {t('pro.contact.whatsapp')}
+              </a>
+              <a
+                className={styles.actionSecondary}
+                href={SHARED_PROFILE.linkedinUrl}
+                target="_blank"
+                rel="noreferrer"
+              >
+                {t('pro.contact.linkedin')}
+              </a>
+              <a
+                className={styles.actionSecondary}
+                href={SHARED_PROFILE.githubUrl}
+                target="_blank"
+                rel="noreferrer"
+              >
+                {t('pro.contact.github')}
+              </a>
+              <a
+                className={styles.actionSecondary}
+                href={SHARED_PROFILE.cvUrl}
+                download={SHARED_PROFILE.cvFilename}
+              >
+                {t('pro.cv.download')}
+              </a>
+            </div>
+          )}
+
           <p className={styles.stageNote}>{content.stageNote}</p>
         </div>
 
         <footer className={styles.footer}>
-          <span className={styles.escHint}>Presioná Esc para volver al mundo</span>
+          <span className={styles.escHint}>{t('modal.escHint')}</span>
           <button type="button" className={styles.closeButton} onClick={closeModal}>
-            Cerrar
+            {t('modal.close')}
           </button>
         </footer>
       </article>

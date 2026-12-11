@@ -196,6 +196,35 @@
   cursor: default;
 }
 
+.qualityGroup {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+}
+
+.qualityBtn {
+  appearance: none;
+  border: 1px solid rgba(255, 250, 235, 0.35);
+  background: rgba(255, 255, 255, 0.06);
+  color: #fffaf0;
+  padding: 6px 8px;
+  border-radius: 6px;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.qualityBtn:hover {
+  background: rgba(255, 255, 255, 0.14);
+}
+
+.qualityBtnActive {
+  border-color: #f5c344;
+  background: #f5c344;
+  color: #232c1e;
+}
+
 .capeToggle {
   display: inline-flex;
   align-items: center;
@@ -338,6 +367,9 @@
 .deviceNotice {
   margin: 4px 0 0;
   padding: 0;
+  width: max-content;
+  max-width: calc(100vw - 32px);
+  text-wrap: balance;
   background: none;
   border: none;
   font-size: 14px;
