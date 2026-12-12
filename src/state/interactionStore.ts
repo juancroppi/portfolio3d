@@ -23,7 +23,14 @@ interface InteractionState {
   closeModal: () => void;
 }
 
+/** Si el usuario tenía Pointer Lock al abrir el modal, se reanuda al cerrarlo. */
+let resumePointerLockAfterModal = false;
+
 function exitPointerLockAndReleaseInputs(): void {
+  resumePointerLockAfterModal =
+    (typeof document !== 'undefined' && Boolean(document.pointerLockElement)) ||
+    useInputStore.getState().pointerLocked;
+
   if (typeof document !== 'undefined' && document.pointerLockElement) {
     try {
       document.exitPointerLock?.();
@@ -32,6 +39,20 @@ function exitPointerLockAndReleaseInputs(): void {
     }
   }
   useInputStore.getState().releaseAll();
+}
+
+function requestCanvasPointerLock(): void {
+  if (typeof document === 'undefined') return;
+  const canvas = document.querySelector('canvas');
+  if (!canvas || typeof canvas.requestPointerLock !== 'function') return;
+  try {
+    const maybePromise = canvas.requestPointerLock() as unknown as Promise<void> | undefined;
+    maybePromise?.catch?.(() => {
+      // El navegador puede rechazar el lock fuera de un gesto válido.
+    });
+  } catch {
+    // Si falla, el usuario puede volver a capturar con un clic en el canvas.
+  }
 }
 
 /**
@@ -71,6 +92,16 @@ export const useInteractionStore = create<InteractionState>()((set, get) => ({
     set({ openContentId: contentId, visitedObjectIds: nextVisited });
   },
 
-  closeModal: () =>
-    set((state) => (state.openContentId === null ? state : { openContentId: null })),
+  closeModal: () => {
+    const { openContentId } = get();
+    if (openContentId === null) return;
+    set({ openContentId: null });
+
+    // Reanuda el control de cámara con mouse si estaba activo al abrir el cartel.
+    // Funciona bien con clic (cerrar / fondo). Con Escape algunos navegadores lo permiten.
+    if (resumePointerLockAfterModal) {
+      resumePointerLockAfterModal = false;
+      requestCanvasPointerLock();
+    }
+  },
 }));
