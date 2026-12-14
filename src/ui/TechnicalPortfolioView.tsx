@@ -1,11 +1,23 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState, type MouseEvent } from 'react';
 import { usePortfolioContent } from '../data/profileData';
 import { SHARED_PROFILE } from '../data/profileShared';
 import { useI18n } from '../i18n/useI18n';
 import { useAppViewStore } from '../state/appViewStore';
 import hidden from '../shared/visuallyHidden.module.css';
-import { LanguageSwitch } from './LanguageSwitch';
+import { LanguageButton } from './LanguageButton';
 import styles from './TechnicalPortfolioView.module.css';
+
+const SECTION_IDS = ['experiencia', 'proyectos', 'educacion', 'stack', 'contacto'] as const;
+type SectionId = (typeof SECTION_IDS)[number];
+
+const PROJECT_ORGS = ['innovus', 'neps', 'independent'] as const;
+type ProjectOrg = (typeof PROJECT_ORGS)[number];
+
+const PROJECT_GROUP_KEYS = {
+  innovus: 'pro.projects.group.innovus',
+  neps: 'pro.projects.group.neps',
+  independent: 'pro.projects.group.independent',
+} as const;
 
 /**
  * Vista clásica y sobria del portfolio (perfil Full-Stack Backend Heavy).
@@ -22,6 +34,45 @@ export function TechnicalPortfolioView() {
   const [nameLen, setNameLen] = useState(0);
   const [bioLen, setBioLen] = useState(0);
   const [copied, setCopied] = useState(false);
+  const [flashId, setFlashId] = useState<SectionId | null>(null);
+  const [openProjectGroups, setOpenProjectGroups] = useState<Record<ProjectOrg, boolean>>({
+    innovus: false,
+    neps: false,
+    independent: false,
+  });
+  const pageRef = useRef<HTMLDivElement>(null);
+  const flashTimerRef = useRef(0);
+  const unlockTimerRef = useRef(0);
+  const activeSectionRef = useRef<SectionId | null>(null);
+  const scrollReadyRef = useRef(false);
+  /** Mientras hay scroll por click en la nav, el observer no debe iluminar secciones intermedias. */
+  const navLockRef = useRef<SectionId | null>(null);
+
+  const flashSection = (id: SectionId) => {
+    setFlashId(id);
+    window.clearTimeout(flashTimerRef.current);
+    flashTimerRef.current = window.setTimeout(() => setFlashId(null), 1000);
+  };
+
+  const handleNavClick = (event: MouseEvent<HTMLAnchorElement>, id: SectionId) => {
+    event.preventDefault();
+    const root = pageRef.current;
+    const section = root?.querySelector<HTMLElement>(`#${id}`);
+
+    navLockRef.current = id;
+    activeSectionRef.current = id;
+    flashSection(id);
+    section?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+
+    // Liberar el lock al terminar el scroll (o por timeout si el navegador no soporta scrollend).
+    window.clearTimeout(unlockTimerRef.current);
+    const unlock = () => {
+      navLockRef.current = null;
+      if (root) root.removeEventListener('scrollend', unlock);
+    };
+    root?.addEventListener('scrollend', unlock, { once: true });
+    unlockTimerRef.current = window.setTimeout(unlock, 1400);
+  };
 
   const handleCopyEmail = () => {
     navigator.clipboard?.writeText(contact.email).then(() => {
@@ -31,6 +82,52 @@ export function TechnicalPortfolioView() {
       // Clipboard no disponible en contexto no seguro.
     });
   };
+
+  // Flash verde cuando una sección queda centrada al scrollear (sin disparar al montar).
+  useEffect(() => {
+    const root = pageRef.current;
+    if (!root) return;
+
+    const readyTimer = window.setTimeout(() => {
+      scrollReadyRef.current = true;
+    }, 500);
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (!scrollReadyRef.current) return;
+        // Click en nav: solo se ilumina el destino; se ignoran las secciones que pasan de largo.
+        if (navLockRef.current) return;
+        const visible = entries
+          .filter((entry) => entry.isIntersecting)
+          .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
+        const top = visible[0];
+        if (!top?.target.id) return;
+        const id = top.target.id as SectionId;
+        if (!SECTION_IDS.includes(id)) return;
+        if (activeSectionRef.current === id) return;
+        activeSectionRef.current = id;
+        flashSection(id);
+      },
+      {
+        root,
+        // Banda superior del viewport: la sección "activa" es la que queda centrada abajo de la barra.
+        rootMargin: '-18% 0px -55% 0px',
+        threshold: [0, 0.15, 0.35, 0.6],
+      },
+    );
+
+    for (const id of SECTION_IDS) {
+      const el = root.querySelector(`#${id}`);
+      if (el) observer.observe(el);
+    }
+
+    return () => {
+      window.clearTimeout(readyTimer);
+      window.clearTimeout(flashTimerRef.current);
+      window.clearTimeout(unlockTimerRef.current);
+      observer.disconnect();
+    };
+  }, []);
 
   useEffect(() => {
     const prefersReduced =
@@ -80,39 +177,73 @@ export function TechnicalPortfolioView() {
   const typedName = info.fullName.slice(0, nameLen);
   const typedBio = info.bio.slice(0, bioLen);
 
+  const sectionClass = (id: SectionId) =>
+    `${styles.section}${flashId === id ? ` ${styles.sectionFlash}` : ''}`;
+
   return (
-    <div className={styles.page}>
+    <div ref={pageRef} className={styles.page}>
       <header className={styles.topbar}>
         <div className={styles.topbarInner}>
-          <span className={styles.brand}>{info.brandHandle}</span>
+          <button
+            type="button"
+            className={styles.brand}
+            onClick={() => setView('welcome')}
+          >
+            {t('pro.nav.home')}
+          </button>
           <nav className={styles.nav} aria-label={t('pro.nav.aria')}>
-            <a href="#experiencia">{t('pro.nav.experience')}</a>
-            <a href="#proyectos">{t('pro.nav.projects')}</a>
-            <a href="#educacion">{t('pro.nav.education')}</a>
-            <a href="#stack">{t('pro.nav.stack')}</a>
-            <a href="#contacto">{t('pro.nav.contact')}</a>
-            <button type="button" className={styles.mode3dBtn} onClick={() => setView('welcome')}>
-              {t('pro.nav.home')}
-            </button>
-            <LanguageSwitch />
+            <a href="#experiencia" onClick={(e) => handleNavClick(e, 'experiencia')}>
+              {t('pro.nav.experience')}
+            </a>
+            <a href="#proyectos" onClick={(e) => handleNavClick(e, 'proyectos')}>
+              {t('pro.nav.projects')}
+            </a>
+            <a href="#educacion" onClick={(e) => handleNavClick(e, 'educacion')}>
+              {t('pro.nav.education')}
+            </a>
+            <a href="#stack" onClick={(e) => handleNavClick(e, 'stack')}>
+              {t('pro.nav.stack')}
+            </a>
+            <a href="#contacto" onClick={(e) => handleNavClick(e, 'contacto')}>
+              {t('pro.nav.contact')}
+            </a>
+            <LanguageButton placement="inline" className={styles.langBtn} />
           </nav>
         </div>
       </header>
 
       <main className={styles.container}>
         <section className={styles.hero}>
-          <p className={styles.role}>&gt; {info.role}</p>
-          <h1 className={styles.name}>
-            <span className={hidden.visuallyHidden}>{info.fullName}</span>
-            <span aria-hidden="true">{typedName}</span>
-            {typingName && <span className={styles.cursor} aria-hidden="true" />}
-          </h1>
-          <p className={styles.bio}>
-            <span className={hidden.visuallyHidden}>{info.bio}</span>
-            <span aria-hidden="true">{typedBio}</span>
-            {!typingName && <span className={styles.cursor} aria-hidden="true" />}
-          </p>
-          <p className={styles.meta}>{info.metaLine}</p>
+          <div className={styles.heroIntro}>
+            <img
+              className={styles.heroPhoto}
+              src={SHARED_PROFILE.photoUrl}
+              alt={info.fullName}
+              width={168}
+              height={168}
+              decoding="async"
+            />
+            <div className={styles.heroCopy}>
+              <p className={styles.role}>&gt; {info.role}</p>
+              <h1 className={styles.name}>
+                <span className={hidden.visuallyHidden}>{info.fullName}</span>
+                <span aria-hidden="true">{typedName}</span>
+                {typingName && <span className={styles.cursor} aria-hidden="true" />}
+              </h1>
+              <p className={styles.bio}>
+                <span className={hidden.visuallyHidden}>{info.bio}</span>
+                {/* Reserva el alto final de la bio para que el subtítulo no baje mientras se tipean los renglones. */}
+                <span className={styles.bioMeasure} aria-hidden="true">
+                  {info.bio}
+                </span>
+                <span className={styles.bioTyped} aria-hidden="true">
+                  {typedBio}
+                  {!typingName && <span className={styles.cursor} />}
+                </span>
+              </p>
+              <p className={styles.meta}>{info.metaLine}</p>
+            </div>
+          </div>
           <div className={styles.heroActions}>
             <a
               className={styles.cvBtn}
@@ -151,7 +282,7 @@ export function TechnicalPortfolioView() {
           </div>
         </section>
 
-        <section id="experiencia" className={styles.section}>
+        <section id="experiencia" className={sectionClass('experiencia')}>
           <h2 className={styles.sectionTitle}>{t('pro.section.experience')}</h2>
           <div className={styles.list}>
             {experience.map((item) => (
@@ -159,7 +290,8 @@ export function TechnicalPortfolioView() {
                 <span className={styles.period}>{item.period}</span>
                 <div className={styles.rowBody}>
                   <h3 className={styles.itemTitle}>
-                    {item.role} <span className={styles.muted}>· {item.company}</span>
+                    <span className={styles.roleName}>{item.role}</span>
+                    <span className={styles.companyName}>{item.company}</span>
                   </h3>
                   <p className={styles.paragraph}>{item.summary}</p>
                   <p className={styles.mono}>{item.stack}</p>
@@ -169,22 +301,59 @@ export function TechnicalPortfolioView() {
           </div>
         </section>
 
-        <section id="proyectos" className={styles.section}>
+        <section id="proyectos" className={sectionClass('proyectos')}>
           <h2 className={styles.sectionTitle}>{t('pro.section.projects')}</h2>
-          <div className={styles.list}>
-            {projects.map((proj) => (
-              <article key={proj.name} className={styles.projectItem}>
-                <div className={styles.projectHead}>
-                  <h3 className={styles.itemTitle}>{proj.name}</h3>
-                  <span className={styles.mono}>{proj.stack}</span>
+          <div className={styles.projectGroups}>
+            {PROJECT_ORGS.map((org) => {
+              const items = projects.filter((proj) => proj.org === org);
+              if (items.length === 0) return null;
+              const expanded = openProjectGroups[org];
+              return (
+                <div key={org} className={styles.projectGroup}>
+                  <div className={styles.projectGroupHeader}>
+                    <div className={styles.projectGroupHeading}>
+                      <span className={styles.projectGroupTitle}>{t(PROJECT_GROUP_KEYS[org])}</span>
+                      <span className={styles.projectGroupMeta}>{items.length}</span>
+                    </div>
+                    <button
+                      type="button"
+                      className={styles.projectGroupToggle}
+                      aria-expanded={expanded}
+                      onClick={() =>
+                        setOpenProjectGroups((prev) => ({ ...prev, [org]: !prev[org] }))
+                      }
+                    >
+                      {expanded ? t('pro.projects.toggleCollapse') : t('pro.projects.toggleExpand')}
+                      <span aria-hidden="true">{expanded ? '▾' : '▸'}</span>
+                    </button>
+                  </div>
+
+                  {expanded ? (
+                    <div className={styles.list}>
+                      {items.map((proj) => (
+                        <article key={proj.name} className={styles.projectItem}>
+                          <div className={styles.projectHead}>
+                            <h3 className={styles.itemTitle}>{proj.name}</h3>
+                            <span className={styles.mono}>{proj.stack}</span>
+                          </div>
+                          <p className={styles.paragraph}>{proj.description}</p>
+                        </article>
+                      ))}
+                    </div>
+                  ) : (
+                    <ul className={styles.projectTitleList}>
+                      {items.map((proj) => (
+                        <li key={proj.name}>{proj.name}</li>
+                      ))}
+                    </ul>
+                  )}
                 </div>
-                <p className={styles.paragraph}>{proj.description}</p>
-              </article>
-            ))}
+              );
+            })}
           </div>
         </section>
 
-        <section id="educacion" className={styles.section}>
+        <section id="educacion" className={sectionClass('educacion')}>
           <h2 className={styles.sectionTitle}>{t('pro.section.education')}</h2>
           <div className={styles.list}>
             {education.map((edu) => (
@@ -199,7 +368,7 @@ export function TechnicalPortfolioView() {
           </div>
         </section>
 
-        <section id="stack" className={styles.section}>
+        <section id="stack" className={sectionClass('stack')}>
           <h2 className={styles.sectionTitle}>{t('pro.section.stack')}</h2>
           <dl className={styles.stackTable}>
             {stack.map((group) => (
@@ -211,7 +380,7 @@ export function TechnicalPortfolioView() {
           </dl>
         </section>
 
-        <section id="contacto" className={styles.section}>
+        <section id="contacto" className={sectionClass('contacto')}>
           <h2 className={styles.sectionTitle}>{t('pro.section.contact')}</h2>
           <p className={styles.paragraph}>{contact.intro}</p>
           <ul className={styles.contactList}>

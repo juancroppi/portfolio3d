@@ -49,6 +49,10 @@ describe('contenido del portfolio por idioma', () => {
     expect(en.stack.length).toBe(es.stack.length);
   });
 
+  it('cada proyecto tiene el mismo org en ambos idiomas', () => {
+    expect(en.projects.map((p) => p.org)).toEqual(es.projects.map((p) => p.org));
+  });
+
   it('cada ventana 3D tiene la misma cantidad de secciones en ambos idiomas', () => {
     for (const id of Object.keys(es.panels)) {
       expect(en.panels[id].sections.length, `secciones de ${id}`).toBe(es.panels[id].sections.length);

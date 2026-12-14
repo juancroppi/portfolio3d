@@ -87,7 +87,7 @@ try {
     await page.getByRole('button', { name: 'Portfolio profesional' }).click();
     await page.waitForTimeout(300);
     await page.screenshot({ path: path.join(OUT, '00-detalle-tecnico.png') });
-    await page.getByRole('button', { name: 'Inicio' }).click();
+    await page.getByRole('button', { name: 'Volver al inicio' }).click();
     await page.waitForTimeout(250);
 
     await page.getByRole('button', { name: 'Jugar' }).click();

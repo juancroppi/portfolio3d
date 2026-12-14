@@ -41,6 +41,14 @@ export const PROFILE_EN: PortfolioContent = {
   // ==========================================================================
   experience: [
     {
+      period: '12/2026 — Present',
+      role: 'Software Developer',
+      company: 'Ministry of Infrastructure and Public Services · Córdoba, Argentina',
+      summary:
+        'Software development for the Ministry of Infrastructure and Public Services of the Province of Córdoba.',
+      stack: '.NET · React · Python · SQL Server',
+    },
+    {
       period: '02/2025 — 11/2026',
       role: 'SSR Fullstack Developer',
       company: 'Innovus · Córdoba, Argentina',
@@ -63,40 +71,102 @@ export const PROFILE_EN: PortfolioContent = {
   // ==========================================================================
   projects: [
     {
-      name: 'Web appointment system — SEP (75,000+ users)',
-      stack: '.NET Core 8 · JavaScript · Bootstrap · MySQL',
-      description:
-        'Online medical appointment system designed and built from scratch following design patterns for members of the Sindicato de Empleados Públicos de Córdoba (SEP).',
-    },
-    {
-      name: 'Aipem — SecCloud & Technical Service',
-      stack: '.NET Core 8 · Angular · SQL Server',
-      description:
-        'Full migration from Visual Fox to .NET Core 8 and Angular to manage security posts, objectives, attendance, scheduling and the technical service request module.',
-    },
-    {
-      name: 'Reinventate (AI Agents Platform)',
-      stack: 'Node.js · React · AI Agents',
-      description:
-        'Coaching platform powered by AI agents that lets users create, configure and sell their own agents or hire third-party agents.',
-    },
-    {
       name: 'Kuanta — Payroll 360',
       stack: 'Node.js · React',
       description:
-        'Enterprise platform for managing payroll, settlements and monthly employee payments under Costa Rican labor regulations.',
+        'Built a payroll management platform for monthly settlements and employee payments under Costa Rican labor regulations. Fullstack development with React and Node.js.',
+      org: 'innovus',
+    },
+    {
+      name: 'Reinventate',
+      stack: 'Node.js · React · AI Agents',
+      description:
+        'Coaching website powered by AI agents where users can create, configure and sell their own agent, or hire someone else’s agent. Fullstack development with React and Node.js.',
+      org: 'innovus',
+    },
+    {
+      name: 'Aipem — SecCloud',
+      stack: '.NET Core 8 · Angular · SQL Server',
+      description:
+        'Full migration and new feature implementation for a corporate security management system: security posts, objectives, employees and hours, scheduling and attendance. Migrated from Visual Fox to .NET Core 8 and Angular, with SQL Server.',
+      org: 'innovus',
+    },
+    {
+      name: 'Aipem — Technical Service',
+      stack: '.NET Core 8 · Angular · SQL Server',
+      description:
+        'Designed and implemented a new technical service module inside Aipem’s security system to manage service requests across clients, objectives and branches.',
+      org: 'innovus',
+    },
+    {
+      name: 'Silchron',
+      stack: 'PHP · Angular · MySQL',
+      description:
+        'Maintenance of export/import management software covering countries such as Chile, Argentina and Germany.',
+      org: 'innovus',
+    },
+    {
+      name: 'Balestrini — AcVet',
+      stack: 'Node.js · React · MySQL',
+      description:
+        'Veterinary lab management system covering clients, patients, treatments and results.',
+      org: 'innovus',
+    },
+    {
+      name: 'DDI / CSR Auto Parts',
+      stack: 'PHP · React · APIs · E-invoicing',
+      description:
+        'Adapted an ecommerce platform to the needs of two automotive and truck parts clients, integrating external APIs and electronic invoicing.',
+      org: 'innovus',
+    },
+    {
+      name: 'Omini — Bipi',
+      stack: 'PHP · Blade · Meta WhatsApp API',
+      description:
+        'Improvements to a business messaging management system with conversation and request flows, connected to the Meta WhatsApp API.',
+      org: 'innovus',
+    },
+    {
+      name: 'IUCBC',
+      stack: '.NET Framework · JavaScript · MySQL · Entity Framework',
+      description:
+        'Management system for teachers, students and logs, including teaching hours, billing, assessments and grades.',
+      org: 'neps',
     },
     {
       name: 'Monte Albán — SEP (29 regional offices)',
       stack: '.NET Framework · Entity Framework · JavaScript · MySQL',
       description:
-        'Administrative, scheduling, medical management, settlement and patient care system integrated with Apross for 29 provincial offices.',
+        'Administrative, appointment, medical management, settlement and patient care system for the medical area of Córdoba’s public employees union (29 offices), integrated with Apross.',
+      org: 'neps',
+    },
+    {
+      name: 'Web appointment system — SEP (75,000+ users)',
+      stack: '.NET Core 8 · JavaScript · Bootstrap · MySQL',
+      description:
+        'Online appointment system so patients (75,000+ users) can book appointments, designed and built from scratch following design patterns.',
+      org: 'neps',
+    },
+    {
+      name: 'Evolt',
+      stack: 'Blazor · .NET Core 8 · MySQL',
+      description:
+        'Municipal system for inventory management, yard organization and task assignment.',
+      org: 'neps',
+    },
+    {
+      name: '40/15 Padel',
+      stack: 'PHP · Angular · MySQL · WhatsApp Bot',
+      description:
+        'End-to-end management system for a padel club: court scheduling, tournaments, classes, coaches, pricing and bookings. Includes an automated WhatsApp bot that replies with available slots and lets customers book, cancel or reschedule without a human in the loop.',
+      org: 'independent',
     },
     {
       name: 'Portfolio World (this site)',
       stack: 'React · TypeScript · Three.js · Vite',
       description:
-        'Interactive Low Poly 3D world with modular architecture, PC and touch controls, and an alternative technical view.',
+        'Interactive Low Poly 3D world with modular architecture, PC and touch controls, guided tour, character customization and an alternative technical portfolio view.',
+      org: 'independent',
     },
   ],
 
@@ -122,11 +192,11 @@ export const PROFILE_EN: PortfolioContent = {
   stack: [
     {
       label: 'Backend',
-      items: '.NET Core 8, .NET Framework, Node.js, PHP, Laravel, Entity Framework, REST APIs',
+      items: '.NET Core 8, .NET Framework, Node.js, PHP, Laravel, Python, Entity Framework, REST APIs',
     },
     {
       label: 'Frontend',
-      items: 'React, Angular, Blazor, JavaScript, TypeScript, Bootstrap, Blade',
+      items: 'React, Angular, Blazor, JavaScript, TypeScript, CSS, Bootstrap, Blade',
     },
     {
       label: 'Databases',
@@ -228,6 +298,10 @@ export const PROFILE_EN: PortfolioContent = {
       summary:
         'More than 3 years building enterprise software in engineering teams, combining professional work with university studies.',
       sections: [
+        {
+          heading: 'Ministry of Infrastructure and Public Services · Software Developer (12/2026 – Present)',
+          body: 'Software development for the Ministry of Infrastructure and Public Services of the Province of Córdoba.',
+        },
         {
           heading: 'Innovus · SSR Fullstack (02/2025 – 11/2026)',
           body: 'Development of SaaS platforms, migrations of legacy systems to .NET Core 8, API integrations (Meta WhatsApp, electronic invoicing) and development of AI agents.',

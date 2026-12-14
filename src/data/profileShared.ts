@@ -16,4 +16,5 @@ export const SHARED_PROFILE = {
   whatsappUrl: 'https://wa.me/5493547571068',
   cvUrl: '/cv.pdf',
   cvFilename: 'CV-Juan-Croppi.pdf',
+  photoUrl: '/profile.jpg',
 } as const;

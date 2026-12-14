@@ -1,4 +1,5 @@
 .page {
+  --pro-accent: #15803d;
   position: fixed;
   inset: 0;
   z-index: 45;
@@ -33,10 +34,24 @@
 }
 
 .brand {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  padding: 0;
   font-family: ui-monospace, 'Cascadia Code', Consolas, monospace;
   font-size: 14px;
   font-weight: 700;
   color: #f4f4f5;
+  cursor: pointer;
+}
+
+.brand:hover {
+  color: var(--pro-accent);
+}
+
+.langBtn:hover {
+  border-color: var(--pro-accent);
+  color: var(--pro-accent);
 }
 
 .nav {
@@ -53,7 +68,7 @@
 }
 
 .nav a:hover {
-  color: #f4f4f5;
+  color: var(--pro-accent);
 }
 
 .navBtn,
@@ -75,6 +90,8 @@
 
 .navBtn:hover {
   background: #27272a;
+  border-color: var(--pro-accent);
+  color: var(--pro-accent);
 }
 
 .mode3dBtn {
@@ -84,22 +101,56 @@
 }
 
 .mode3dBtn:hover {
-  background: #d4d4d8;
+  background: var(--pro-accent);
+  border-color: var(--pro-accent);
+  color: #f4f4f5;
 }
 
 .container {
   max-width: 900px;
   margin: 0 auto;
-  padding: 48px 24px 80px;
+  /* Padding inferior generoso para poder centrar Contacto en pantalla al scrollear. */
+  padding: 0 24px calc(50vh - 40px);
   display: flex;
   flex-direction: column;
-  gap: 52px;
+  gap: 88px;
 }
 
 .hero {
+  /* Ocupa la primera pantalla (debajo de la barra sticky). Experiencia queda fuera del viewport. */
+  box-sizing: border-box;
+  min-height: calc(100dvh - 64px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 18px;
+  padding: 24px 0 48px;
+}
+
+.heroIntro {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 28px 36px;
+  align-items: center;
+}
+
+.heroCopy {
   display: flex;
   flex-direction: column;
   gap: 10px;
+  min-width: 0;
+}
+
+.heroPhoto {
+  width: 168px;
+  height: 168px;
+  object-fit: cover;
+  object-position: center top;
+  border-radius: 16px;
+  border: 1px solid #3f3f46;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+  background: #18181b;
+  flex-shrink: 0;
 }
 
 .role {
@@ -120,12 +171,24 @@
 }
 
 .bio {
+  position: relative;
   margin: 6px 0 0;
   width: 100%;
-  min-height: 3.4em;
   font-size: 15px;
   line-height: 1.7;
   color: #d4d4d8;
+}
+
+.bioMeasure {
+  display: block;
+  visibility: hidden;
+  white-space: pre-wrap;
+}
+
+.bioTyped {
+  position: absolute;
+  inset: 0;
+  white-space: pre-wrap;
 }
 
 .cursor {
@@ -162,6 +225,7 @@
   display: flex;
   flex-direction: column;
   gap: 20px;
+  transition: border-color 0.45s ease;
 }
 
 .sectionTitle {
@@ -170,7 +234,24 @@
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.08em;
-  color: #71717a;
+  color: #e4e4e7;
+  transition: color 0.45s ease;
+}
+
+/* Flash verde consola al llegar a la sección (nav o scroll). */
+.sectionFlash {
+  border-top-color: var(--pro-accent);
+}
+
+.sectionFlash .sectionTitle {
+  color: var(--pro-accent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .section,
+  .sectionTitle {
+    transition: none;
+  }
 }
 
 .list {
@@ -205,6 +286,20 @@
   color: #f4f4f5;
 }
 
+.roleName {
+  font-weight: 600;
+  color: #f4f4f5;
+}
+
+.companyName {
+  font-weight: 400;
+  color: #71717a;
+}
+
+.companyName::before {
+  content: ' · ';
+}
+
 .muted {
   font-weight: 400;
   color: #71717a;
@@ -222,6 +317,89 @@
   font-family: ui-monospace, 'Cascadia Code', Consolas, monospace;
   font-size: 12.5px;
   color: #d4d4d8;
+}
+
+.projectGroups {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.projectGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 14px 16px;
+  border: 1px solid #27272a;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.02);
+}
+
+.projectGroupHeader {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.projectGroupHeading {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  min-width: 0;
+}
+
+.projectGroupTitle {
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #f4f4f5;
+}
+
+.projectGroupMeta {
+  font-size: 12px;
+  color: #a1a1aa;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.projectGroupToggle {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-width: 132px;
+  margin: 0;
+  padding: 10px 16px;
+  border: 1px solid var(--pro-accent);
+  border-radius: 8px;
+  background: rgba(21, 128, 61, 0.18);
+  color: #f4f4f5;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.projectGroupToggle:hover {
+  background: var(--pro-accent);
+  border-color: var(--pro-accent);
+  color: #f4f4f5;
+}
+
+.projectTitleList {
+  margin: 0;
+  padding-left: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  color: #d4d4d8;
+  font-size: 14px;
 }
 
 .projectItem {
@@ -297,7 +475,8 @@
 }
 
 .contactLink:hover {
-  text-decoration-color: #f4f4f5;
+  color: var(--pro-accent);
+  text-decoration-color: var(--pro-accent);
 }
 
 .heroActions {
@@ -324,11 +503,15 @@
 }
 
 .cvBtn:hover {
-  background: #e4e4e7;
+  background: var(--pro-accent);
+  border-color: var(--pro-accent);
+  color: #f4f4f5;
 }
 
 .actionBtn {
   appearance: none;
+  display: inline-flex;
+  align-items: center;
   border: 1px solid #3f3f46;
   background: transparent;
   color: #e4e4e7;
@@ -341,9 +524,9 @@
 }
 
 .actionBtn:hover {
-  border-color: #71717a;
+  border-color: var(--pro-accent);
   background: #18181b;
-  color: #f4f4f5;
+  color: var(--pro-accent);
 }
 
 .contactInline {
@@ -366,9 +549,9 @@
 }
 
 .copyInlineBtn:hover {
-  border-color: #71717a;
+  border-color: var(--pro-accent);
   background: #18181b;
-  color: #f4f4f5;
+  color: var(--pro-accent);
 }
 
 @media (max-width: 620px) {
@@ -381,5 +564,56 @@
 
   .nav a {
     display: none;
+  }
+
+  .heroIntro {
+    grid-template-columns: 1fr;
+    justify-items: stretch;
+    gap: 20px;
+  }
+
+  .heroPhoto {
+    width: 128px;
+    height: 128px;
+    justify-self: center;
+  }
+
+  .heroActions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-top: 16px;
+  }
+
+  .cvBtn {
+    grid-column: 1 / -1;
+    justify-content: center;
+    text-align: center;
+    padding: 10px 14px;
+  }
+
+  .actionBtn {
+    justify-content: center;
+    text-align: center;
+    width: 100%;
+    box-sizing: border-box;
+    padding: 10px 12px;
+  }
+
+  .itemTitle {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 2px;
+  }
+
+  .companyName::before {
+    content: none;
+  }
+
+  .projectHead {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
   }
 }

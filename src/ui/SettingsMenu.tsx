@@ -126,25 +126,26 @@ export function SettingsMenu() {
             />
           </div>
 
-          <button
-            type="button"
-            className={styles.reset}
-            disabled={isDefault}
-            onClick={resetSettings}
-          >
-            {t('settings.reset')}
-          </button>
-
-          <button
-            type="button"
-            className={styles.reset}
-            onClick={() => {
-              setOpen(false);
-              setView('welcome');
-            }}
-          >
-            {t('settings.backHome')}
-          </button>
+          <div className={styles.footerActions}>
+            <button
+              type="button"
+              className={styles.reset}
+              disabled={isDefault}
+              onClick={resetSettings}
+            >
+              {t('settings.reset')}
+            </button>
+            <button
+              type="button"
+              className={styles.reset}
+              onClick={() => {
+                setOpen(false);
+                setView('welcome');
+              }}
+            >
+              {t('settings.backHome')}
+            </button>
+          </div>
         </section>
       )}
     </div>

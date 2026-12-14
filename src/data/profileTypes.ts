@@ -53,6 +53,8 @@ export interface PortfolioContent {
     name: string;
     stack: string;
     description: string;
+    /** Lugar / origen del desarrollo para agrupar en la vista Pro. */
+    org: 'innovus' | 'neps' | 'independent';
   }[];
   education: readonly {
     period: string;

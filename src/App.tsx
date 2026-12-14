@@ -41,33 +41,36 @@ export default function App() {
     if (!capability.supported) useDiagnosticsStore.getState().setPanelOpen(false);
   }, [capability.supported]);
 
+  const showWorld = capability.supported && (view === 'welcome' || view === 'playing');
+
   return (
     <main className={styles.app}>
       <AmbientMusicController />
-      {capability.supported ? (
+      {showWorld && (
         <>
           <GameCanvas />
           <LoadingScreen />
-          {view === 'welcome' && <WelcomeScreen webglSupported />}
-          {view === 'portfolio' && (
-            <Suspense fallback={null}>
-              <TechnicalPortfolioView />
-            </Suspense>
-          )}
-          {view === 'playing' && (
-            <>
-              <TourCompass />
-              <SettingsMenu />
-              <InteractionPrompt />
-              <ContentModal />
-              <TouchControls />
-              <ControlsHint />
-              <LanguageButton placement="hud" />
-              <DiagnosticsPanel capability={capability} />
-            </>
-          )}
         </>
-      ) : (
+      )}
+      {view === 'welcome' && <WelcomeScreen webglSupported={capability.supported} />}
+      {view === 'portfolio' && (
+        <Suspense fallback={null}>
+          <TechnicalPortfolioView />
+        </Suspense>
+      )}
+      {view === 'playing' && capability.supported && (
+        <>
+          <TourCompass />
+          <SettingsMenu />
+          <InteractionPrompt />
+          <ContentModal />
+          <TouchControls />
+          <ControlsHint />
+          <LanguageButton placement="hud" />
+          <DiagnosticsPanel capability={capability} />
+        </>
+      )}
+      {view === 'playing' && !capability.supported && (
         <>
           <WebGLFallback reason={capability.reason} />
           <DiagnosticsPanel capability={capability} />
