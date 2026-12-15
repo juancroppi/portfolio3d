@@ -227,7 +227,7 @@
   display: flex;
   flex-direction: column;
   gap: 20px;
-  transition: border-color 0.45s ease;
+  transition: border-color 1s ease;
 }
 
 .sectionTitle {
@@ -237,7 +237,7 @@
   text-transform: uppercase;
   letter-spacing: 0.08em;
   color: #e4e4e7;
-  transition: color 0.45s ease;
+  transition: color 1s ease;
 }
 
 /* Flash verde consola al llegar a la sección (nav o scroll). */

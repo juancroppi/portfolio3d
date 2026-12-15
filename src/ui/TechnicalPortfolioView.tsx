@@ -51,7 +51,7 @@ export function TechnicalPortfolioView() {
   const flashSection = (id: SectionId) => {
     setFlashId(id);
     window.clearTimeout(flashTimerRef.current);
-    flashTimerRef.current = window.setTimeout(() => setFlashId(null), 1000);
+    flashTimerRef.current = window.setTimeout(() => setFlashId(null), 3000);
   };
 
   const handleNavClick = (event: MouseEvent<HTMLAnchorElement>, id: SectionId) => {
